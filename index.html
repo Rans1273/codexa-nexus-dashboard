@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d12">
+    <title>Codexa Nexus Dashboard</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-mark">C</div>
+                <span>codexa<span class="brand-light">.</span></span>
+            </div>
+
+            <div class="workspace">
+                <div class="workspace-avatar">N</div>
+                <div class="workspace-info">
+                    <strong>Nexus Workspace</strong>
+                    <span>Personal Workspace</span>
+                </div>
+                <span class="workspace-arrow">⌄</span>
+            </div>
+
+            <div class="nav-section">
+                <span class="nav-label">WORKSPACE</span>
+                <nav class="nav-menu">
+                    <a href="#" class="nav-item active">
+                        <span class="nav-icon">◫</span>
+                        <span>Overview</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-icon">▥</span>
+                        <span>Analytics</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-icon">▦</span>
+                        <span>Projects</span>
+                        <span class="nav-count">8</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-icon">♙</span>
+                        <span>Team</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-icon">♧</span>
+                        <span>Customers</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-icon">▤</span>
+                        <span>Invoices</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-icon">✉</span>
+                        <span>Messages</span>
+                        <span class="notification-dot"></span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="nav-section">
+                <span class="nav-label">PREFERENCES</span>
+                <nav class="nav-menu">
+                    <a href="#" class="nav-item">
+                        <span class="nav-icon">⚙</span>
+                        <span>Settings</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <span class="nav-icon">?</span>
+                        <span>Help Center</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="upgrade-card">
+                    <div class="upgrade-icon">✦</div>
+                    <strong>Upgrade your plan</strong>
+                    <p>Unlock more features and take your workspace further.</p>
+                    <button class="upgrade-button" id="upgradeButton">Explore Plans <span>→</span></button>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-avatar">JD</div>
+                    <div class="profile-info">
+                        <strong>James Davidson</strong>
+                        <span>Administrator</span>
+                    </div>
+                    <button class="profile-menu" aria-label="Profile menu">···</button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+                    <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+                </div>
+
+                <div class="topbar-actions">
+                    <label class="search-box">
+                        <span>⌕</span>
+                        <input type="search" id="searchInput" placeholder="Search anything...">
+                        <kbd>⌘ K</kbd>
+                    </label>
+                    <button class="icon-button" id="notificationButton" aria-label="Notifications">♧<i></i></button>
+                    <button class="icon-button" id="helpButton" aria-label="Help">?</button>
+                    <div class="topbar-avatar">JD</div>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <section class="page-heading">
+                    <div>
+                        <div class="eyebrow">MONDAY, <span id="currentDate">TODAY</span></div>
+                        <h1>Welcome back, James <span class="wave">✦</span></h1>
+                        <p>Here's what's happening with your workspace today.</p>
+                    </div>
+                    <div class="heading-actions">
+                        <button class="button button-secondary" id="exportButton">↓ <span>Export</span></button>
+                        <button class="button button-primary" id="createButton">＋ <span>Create New</span></button>
+                    </div>
+                </section>
+
+                <section class="stats-grid">
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Total Revenue</span>
+                            <span class="stat-icon purple">↗</span>
+                        </div>
+                        <div class="stat-value">$48,294<span>.00</span></div>
+                        <div class="stat-footer">
+                            <span class="trend positive">↑ 12.8%</span>
+                            <span>vs. last month</span>
+                        </div>
+                        <div class="stat-sparkline spark-purple">▁▃▂▅▄▆▅█</div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Total Orders</span>
+                            <span class="stat-icon blue">▤</span>
+                        </div>
+                        <div class="stat-value">2,840</div>
+                        <div class="stat-footer">
+                            <span class="trend positive">↑ 8.2%</span>
+                            <span>vs. last month</span>
+                        </div>
+                        <div class="stat-sparkline spark-blue">▂▃▁▄▅▃▆█</div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Total Customers</span>
+                            <span class="stat-icon green">♙</span>
+                        </div>
+                        <div class="stat-value">1,482</div>
+                        <div class="stat-footer">
+                            <span class="trend positive">↑ 5.4%</span>
+                            <span>vs. last month</span>
+                        </div>
+                        <div class="stat-sparkline spark-green">▁▂▄▃▅▄▆█</div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-label">Conversion Rate</span>
+                            <span class="stat-icon orange">◎</span>
+                        </div>
+                        <div class="stat-value">3.84<span>%</span></div>
+                        <div class="stat-footer">
+                            <span class="trend negative">↓ 0.6%</span>
+                            <span>vs. last month</span>
+                        </div>
+                        <div class="stat-sparkline spark-orange">▆▅▇▄▅▃▂▃</div>
+                    </article>
+                </section>
+
+                <section class="dashboard-grid">
+                    <article class="panel revenue-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Revenue Overview</h2>
+                                <p>Track your revenue performance over time.</p>
+                            </div>
+                            <select id="revenuePeriod" class="select-control" aria-label="Revenue period">
+                                <option value="week">This Week</option>
+                                <option value="month" selected>This Month</option>
+                                <option value="year">This Year</option>
+                            </select>
+                        </div>
+
+                        <div class="revenue-summary">
+                            <strong id="revenueTotal">$48,294.00</strong>
+                            <span class="trend positive">↑ 12.8%</span>
+                        </div>
+
+                        <div class="chart-legend">
+                            <span><i class="legend-dot purple-dot"></i> Revenue</span>
+                            <span><i class="legend-dot gray-dot"></i> Previous Period</span>
+                        </div>
+
+                        <div class="chart-container">
+                            <div class="chart-y-labels">
+                                <span>$50k</span><span>$40k</span><span>$30k</span><span>$20k</span><span>$10k</span><span>$0</span>
+                            </div>
+                            <div class="chart-area">
+                                <div class="chart-grid-lines">
+                                    <i></i><i></i><i></i><i></i><i></i><i></i>
+                                </div>
+                                <svg class="revenue-chart" viewBox="0 0 700 230" preserveAspectRatio="none" role="img" aria-label="Revenue chart">
+                                    <defs>
+                                        <linearGradient id="revenueGradient" x1="0" x2="0" y1="0" y2="1">
+                                            <stop offset="0%" stop-color="#8b75f5" stop-opacity=".28"/>
+                                            <stop offset="100%" stop-color="#8b75f5" stop-opacity="0"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M0 180 C40 160 55 170 90 145 S150 155 185 120 S240 135 280 105 S340 130 380 95 S440 110 475 70 S535 100 570 55 S640 75 700 20 L700 230 L0 230 Z" fill="url(#revenueGradient)"/>
+                                    <path d="M0 180 C40 160 55 170 90 145 S150 155 185 120 S240 135 280 105 S340 130 380 95 S440 110 475 70 S535 100 570 55 S640 75 700 20" fill="none" stroke="#9a85ff" stroke-width="3" vector-effect="non-scaling-stroke"/>
+                                    <path d="M0 195 C50 185 70 195 110 180 S170 190 210 165 S270 175 310 160 S370 175 410 150 S470 165 510 140 S570 150 610 125 S670 140 700 115" fill="none" stroke="#454957" stroke-width="2" stroke-dasharray="5 6" vector-effect="non-scaling-stroke"/>
+                                    <circle cx="475" cy="70" r="5" fill="#9a85ff" stroke="#171922" stroke-width="3"/>
+                                </svg>
+                                <div class="chart-x-labels" id="chartLabels">
+                                    <span>01</span><span>05</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="panel traffic-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Traffic Sources</h2>
+                                <p>Where your visitors come from.</p>
+                            </div>
+                            <button class="more-button" aria-label="More options">···</button>
+                        </div>
+
+                        <div class="donut-wrap">
+                            <div class="donut-chart">
+                                <div class="donut-center">
+                                    <strong>24.8k</strong>
+                                    <span>Total Visitors</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="traffic-legend">
+                            <div><span><i class="legend-dot purple-dot"></i> Direct</span><strong>42%</strong></div>
+                            <div><span><i class="legend-dot blue-dot"></i> Social Media</span><strong>28%</strong></div>
+                            <div><span><i class="legend-dot green-dot"></i> Organic Search</span><strong>18%</strong></div>
+                            <div><span><i class="legend-dot orange-dot"></i> Referral</span><strong>12%</strong></div>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="bottom-grid">
+                    <article class="panel transactions-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Recent Transactions</h2>
+                                <p>Keep track of your latest transactions.</p>
+                            </div>
+                            <button class="text-button" id="viewAllButton">View All <span>→</span></button>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Customer</th>
+                                        <th>Order ID</th>
+                                        <th>Date</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transactionTable">
+                                    <tr>
+                                        <td><div class="customer-cell"><span class="customer-avatar avatar-one">OL</span><strong>Olivia Lewis</strong></div></td>
+                                        <td>#ORD-7291</td>
+                                        <td>Dec 02, 2026</td>
+                                        <td class="amount">$1,240.00</td>
+                                        <td><span class="status completed">Completed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><div class="customer-cell"><span class="customer-avatar avatar-two">EW</span><strong>Ethan Wilson</strong></div></td>
+                                        <td>#ORD-7290</td>
+                                        <td>Dec 02, 2026</td>
+                                        <td class="amount">$890.00</td>
+                                        <td><span class="status pending">Pending</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><div class="customer-cell"><span class="customer-avatar avatar-three">SM</span><strong>Sophia Miller</strong></div></td>
+                                        <td>#ORD-7289</td>
+                                        <td>Dec 01, 2026</td>
+                                        <td class="amount">$2,450.00</td>
+                                        <td><span class="status completed">Completed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><div class="customer-cell"><span class="customer-avatar avatar-four">NW</span><strong>Noah Williams</strong></div></td>
+                                        <td>#ORD-7288</td>
+                                        <td>Nov 30, 2026</td>
+                                        <td class="amount">$560.00</td>
+                                        <td><span class="status cancelled">Cancelled</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><div class="customer-cell"><span class="customer-avatar avatar-five">AV</span><strong>Ava Thompson</strong></div></td>
+                                        <td>#ORD-7287</td>
+                                        <td>Nov 29, 2026</td>
+                                        <td class="amount">$1,780.00</td>
+                                        <td><span class="status completed">Completed</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="panel activity-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Recent Activity</h2>
+                                <p>Latest updates from your workspace.</p>
+                            </div>
+                            <button class="more-button" aria-label="More options">···</button>
+                        </div>
+
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon activity-purple">＋</div>
+                                <div class="activity-content">
+                                    <p><strong>Olivia Lewis</strong> created a new project.</p>
+                                    <span>Website Redesign · 10 minutes ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon activity-blue">✓</div>
+                                <div class="activity-content">
+                                    <p><strong>Ethan Wilson</strong> completed a task.</p>
+                                    <span>Update landing page · 1 hour ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon activity-green">♙</div>
+                                <div class="activity-content">
+                                    <p><strong>Sophia Miller</strong> joined the team.</p>
+                                    <span>Team invitation accepted · 3 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon activity-orange">$</div>
+                                <div class="activity-content">
+                                    <p>New payment received from <strong>Noah Williams.</strong></p>
+                                    <span>Invoice #INV-2048 · 5 hours ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <footer class="footer">
+                    <span>© 2026 Codexa. All rights reserved.</span>
+                    <div><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><span>Made for better workflows.</span></div>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <span class="toast-icon">✓</span>
+        <span id="toastMessage">Action completed successfully.</span>
+    </div>
+
+    <div class="modal-backdrop" id="createModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <h2>Create New</h2>
+                    <p>Choose what you want to create.</p>
+                </div>
+                <button class="modal-close" id="closeModal" aria-label="Close modal">×</button>
+            </div>
+            <div class="create-options">
+                <button class="create-option" data-create="Project">
+                    <span class="option-icon purple">▦</span>
+                    <span><strong>New Project</strong><small>Start a new project workspace.</small></span>
+                    <span class="option-arrow">→</span>
+                </button>
+                <button class="create-option" data-create="Invoice">
+                    <span class="option-icon blue">▤</span>
+                    <span><strong>New Invoice</strong><small>Create and manage an invoice.</small></span>
+                    <span class="option-arrow">→</span>
+                </button>
+                <button class="create-option" data-create="Customer">
+                    <span class="option-icon green">♙</span>
+                    <span><strong>New Customer</strong><small>Add a customer to your workspace.</small></span>
+                    <span class="option-arrow">→</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
