@@ -1,0 +1,1626 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d12">
+    <title>Analytics | Codexa Nexus Dashboard</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           ANALYTICS PAGE STYLES
+        ========================================= */
+
+        .analytics-content {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .analytics-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .analytics-heading h1 {
+            margin: 5px 0 8px;
+        }
+
+        .analytics-heading p {
+            color: var(--text-muted, #9295a3);
+        }
+
+        .analytics-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .analytics-select {
+            background: var(--card-bg, #171922);
+            color: var(--text-primary, #ffffff);
+            border: 1px solid var(--border-color, #292c38);
+            border-radius: 9px;
+            padding: 11px 14px;
+            font: inherit;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .analytics-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .analytics-stat {
+            background: var(--card-bg, #171922);
+            border: 1px solid var(--border-color, #292c38);
+            border-radius: 13px;
+            padding: 20px;
+            min-width: 0;
+        }
+
+        .analytics-stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .analytics-stat-label {
+            color: var(--text-muted, #9295a3);
+            font-size: 13px;
+        }
+
+        .analytics-stat-icon {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            font-size: 16px;
+        }
+
+        .analytics-stat-icon.purple {
+            color: #a28dff;
+            background: rgba(139, 117, 245, .13);
+        }
+
+        .analytics-stat-icon.blue {
+            color: #70b5ff;
+            background: rgba(77, 157, 255, .13);
+        }
+
+        .analytics-stat-icon.green {
+            color: #56d6a0;
+            background: rgba(50, 200, 137, .13);
+        }
+
+        .analytics-stat-icon.orange {
+            color: #ffb46e;
+            background: rgba(255, 163, 77, .13);
+        }
+
+        .analytics-stat-value {
+            display: block;
+            margin: 16px 0 10px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .analytics-stat-footer {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted, #9295a3);
+            font-size: 12px;
+        }
+
+        .analytics-trend {
+            font-weight: 700;
+        }
+
+        .analytics-trend.positive {
+            color: #43c994;
+        }
+
+        .analytics-trend.negative {
+            color: #f07878;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+            gap: 18px;
+        }
+
+        .analytics-panel {
+            background: var(--card-bg, #171922);
+            border: 1px solid var(--border-color, #292c38);
+            border-radius: 13px;
+            padding: 22px;
+            min-width: 0;
+        }
+
+        .analytics-panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .analytics-panel-heading h2 {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0 0 6px;
+        }
+
+        .analytics-panel-heading p {
+            color: var(--text-muted, #9295a3);
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .analytics-period {
+            display: flex;
+            gap: 4px;
+            padding: 4px;
+            background: rgba(255,255,255,.035);
+            border-radius: 8px;
+        }
+
+        .analytics-period button {
+            background: transparent;
+            color: var(--text-muted, #9295a3);
+            border: 0;
+            padding: 7px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .analytics-period button.active {
+            background: #8b75f5;
+            color: white;
+        }
+
+        .revenue-total {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .revenue-total strong {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 29px;
+            letter-spacing: -1px;
+        }
+
+        .revenue-total span {
+            color: #43c994;
+            background: rgba(67,201,148,.1);
+            padding: 5px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .analytics-chart {
+            position: relative;
+            width: 100%;
+            height: 240px;
+            margin-top: 12px;
+        }
+
+        .analytics-chart svg {
+            width: 100%;
+            height: 205px;
+            overflow: visible;
+        }
+
+        .analytics-chart-grid line {
+            stroke: rgba(255,255,255,.07);
+            stroke-dasharray: 4 5;
+        }
+
+        .analytics-chart-line {
+            fill: none;
+            stroke: #9a85ff;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            vector-effect: non-scaling-stroke;
+        }
+
+        .analytics-chart-area {
+            fill: url(#analyticsGradient);
+        }
+
+        .analytics-chart-labels {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted, #9295a3);
+            font-size: 10px;
+            padding-top: 8px;
+        }
+
+        .analytics-legend {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .analytics-legend span {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--text-muted, #9295a3);
+            font-size: 11px;
+        }
+
+        .analytics-legend i {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #9a85ff;
+        }
+
+        .analytics-legend i.previous {
+            background: #555968;
+        }
+
+        /* Traffic Sources */
+
+        .traffic-chart-wrap {
+            display: flex;
+            justify-content: center;
+            padding: 8px 0 22px;
+        }
+
+        .analytics-donut {
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #927bf7 0% 38%,
+                #559ce9 38% 65%,
+                #42c995 65% 83%,
+                #f5a45e 83% 94%,
+                #e16b92 94% 100%
+            );
+            display: grid;
+            place-items: center;
+            position: relative;
+        }
+
+        .analytics-donut::before {
+            content: "";
+            position: absolute;
+            width: 132px;
+            height: 132px;
+            border-radius: 50%;
+            background: var(--card-bg, #171922);
+        }
+
+        .analytics-donut-center {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .analytics-donut-center strong {
+            display: block;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 25px;
+        }
+
+        .analytics-donut-center span {
+            color: var(--text-muted, #9295a3);
+            font-size: 11px;
+        }
+
+        .source-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .source-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+        }
+
+        .source-name {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--text-muted, #9295a3);
+        }
+
+        .source-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .source-item strong {
+            font-size: 12px;
+        }
+
+        /* Audience Insights */
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .audience-card {
+            background: var(--card-bg, #171922);
+            border: 1px solid var(--border-color, #292c38);
+            border-radius: 13px;
+            padding: 22px;
+            min-width: 0;
+        }
+
+        .audience-card h3 {
+            font-size: 14px;
+            margin: 0 0 5px;
+        }
+
+        .audience-card > p {
+            color: var(--text-muted, #9295a3);
+            font-size: 11px;
+            margin: 0 0 20px;
+        }
+
+        .audience-big-number {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .audience-subtitle {
+            color: var(--text-muted, #9295a3);
+            font-size: 11px;
+        }
+
+        .audience-progress {
+            display: flex;
+            height: 9px;
+            overflow: hidden;
+            border-radius: 20px;
+            background: #292c38;
+            margin: 18px 0;
+        }
+
+        .audience-progress span {
+            height: 100%;
+        }
+
+        .audience-legend {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .audience-legend-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+        }
+
+        .audience-legend-item span {
+            color: var(--text-muted, #9295a3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Countries */
+
+        .country-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .country-item {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+            font-size: 11px;
+        }
+
+        .country-item span {
+            color: var(--text-muted, #9295a3);
+        }
+
+        .country-bar {
+            grid-column: 1 / -1;
+            height: 5px;
+            background: #292c38;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .country-bar span {
+            display: block;
+            height: 100%;
+            background: #927bf7;
+            border-radius: 10px;
+        }
+
+        /* Top Pages Table */
+
+        .analytics-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .analytics-table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap;
+        }
+
+        .analytics-table th {
+            color: var(--text-muted, #9295a3);
+            font-size: 10px;
+            font-weight: 600;
+            text-align: left;
+            padding: 13px 12px;
+            border-bottom: 1px solid var(--border-color, #292c38);
+        }
+
+        .analytics-table td {
+            padding: 15px 12px;
+            font-size: 11px;
+            border-bottom: 1px solid rgba(255,255,255,.045);
+        }
+
+        .analytics-table tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .page-name {
+            font-weight: 600;
+            color: var(--text-primary, #ffffff);
+        }
+
+        .page-url {
+            display: block;
+            color: var(--text-muted, #9295a3);
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .table-positive {
+            color: #43c994;
+            font-weight: 700;
+        }
+
+        .table-negative {
+            color: #f07878;
+            font-weight: 700;
+        }
+
+        .analytics-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 10px;
+            color: var(--text-muted, #9295a3);
+            font-size: 11px;
+        }
+
+        .analytics-footer a {
+            color: #a28dff;
+            text-decoration: none;
+        }
+
+        @media (max-width: 1100px) {
+            .analytics-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .audience-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 850px) {
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .analytics-stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .analytics-stat {
+                padding: 15px;
+            }
+
+            .analytics-stat-value {
+                font-size: 21px;
+            }
+
+            .analytics-panel {
+                padding: 16px;
+            }
+
+            .analytics-panel-heading {
+                flex-wrap: wrap;
+            }
+
+            .audience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .analytics-heading {
+                flex-direction: column;
+            }
+
+            .analytics-actions {
+                width: 100%;
+            }
+
+            .analytics-actions button,
+            .analytics-actions select {
+                flex: 1;
+            }
+
+            .analytics-period {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .analytics-period button {
+                flex: 1;
+            }
+
+            .analytics-chart {
+                height: 210px;
+            }
+
+            .analytics-chart svg {
+                height: 175px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">C</div>
+            <span>codexa<span class="brand-light">.</span></span>
+        </div>
+
+        <div class="workspace">
+            <div class="workspace-avatar">N</div>
+            <div class="workspace-info">
+                <strong>Nexus Workspace</strong>
+                <span>Personal Workspace</span>
+            </div>
+            <span class="workspace-arrow">⌄</span>
+        </div>
+
+        <div class="nav-section">
+            <span class="nav-label">WORKSPACE</span>
+
+            <nav class="nav-menu">
+
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon">◫</span>
+                    <span>Overview</span>
+                </a>
+
+                <a href="analytics.html" class="nav-item active">
+                    <span class="nav-icon">▥</span>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="projects.html" class="nav-item">
+                    <span class="nav-icon">▦</span>
+                    <span>Projects</span>
+                    <span class="nav-count">8</span>
+                </a>
+
+                <a href="team.html" class="nav-item">
+                    <span class="nav-icon">♙</span>
+                    <span>Team</span>
+                </a>
+
+                <a href="customers.html" class="nav-item">
+                    <span class="nav-icon">♧</span>
+                    <span>Customers</span>
+                </a>
+
+                <a href="invoices.html" class="nav-item">
+                    <span class="nav-icon">▤</span>
+                    <span>Invoices</span>
+                </a>
+
+                <a href="messages.html" class="nav-item">
+                    <span class="nav-icon">✉</span>
+                    <span>Messages</span>
+                    <span class="notification-dot"></span>
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="nav-section">
+            <span class="nav-label">PREFERENCES</span>
+
+            <nav class="nav-menu">
+
+                <a href="settings.html" class="nav-item">
+                    <span class="nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">?</span>
+                    <span>Help Center</span>
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="upgrade-card">
+                <div class="upgrade-icon">✦</div>
+                <strong>Upgrade your plan</strong>
+                <p>Unlock more features and take your workspace further.</p>
+                <button class="upgrade-button" id="upgradeButton">
+                    Explore Plans <span>→</span>
+                </button>
+            </div>
+
+            <div class="profile">
+                <div class="profile-avatar">JD</div>
+
+                <div class="profile-info">
+                    <strong>James Davidson</strong>
+                    <span>Administrator</span>
+                </div>
+
+                <button class="profile-menu" aria-label="Profile menu">···</button>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation">☰</button>
+
+                <div class="breadcrumb">
+                    Workspace <span>/</span> <strong>Analytics</strong>
+                </div>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <label class="search-box">
+                    <span>⌕</span>
+                    <input type="search" id="searchInput"
+                        placeholder="Search anything...">
+                    <kbd>⌘ K</kbd>
+                </label>
+
+                <button class="icon-button" id="notificationButton"
+                    aria-label="Notifications">♧<i></i></button>
+
+                <button class="icon-button" id="helpButton"
+                    aria-label="Help">?</button>
+
+                <div class="topbar-avatar">JD</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+
+        <div class="content-wrapper analytics-content">
+
+            <!-- PAGE HEADING -->
+
+            <section class="analytics-heading">
+
+                <div>
+                    <div class="eyebrow" id="currentDate">ANALYTICS OVERVIEW</div>
+
+                    <h1>Analytics Overview <span class="wave">✦</span></h1>
+
+                    <p>
+                        Monitor performance, understand trends, and gain
+                        actionable insights.
+                    </p>
+                </div>
+
+                <div class="analytics-actions">
+
+                    <select class="analytics-select" id="dateRange">
+                        <option value="7">Last 7 Days</option>
+                        <option value="30" selected>Last 30 Days</option>
+                        <option value="90">Last 90 Days</option>
+                        <option value="365">Last 12 Months</option>
+                    </select>
+
+                    <button class="button button-secondary" id="exportReport">
+                        ↓ <span>Export Report</span>
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 KPI CARDS
+            ====================================== -->
+
+            <section class="analytics-stats">
+
+                <article class="analytics-stat">
+
+                    <div class="analytics-stat-top">
+                        <span class="analytics-stat-label">Total Visitors</span>
+                        <span class="analytics-stat-icon purple">♙</span>
+                    </div>
+
+                    <strong class="analytics-stat-value" id="totalVisitors">
+                        84,254
+                    </strong>
+
+                    <div class="analytics-stat-footer">
+                        <span class="analytics-trend positive">↑ 14.8%</span>
+                        <span>vs. previous period</span>
+                    </div>
+
+                </article>
+
+
+                <article class="analytics-stat">
+
+                    <div class="analytics-stat-top">
+                        <span class="analytics-stat-label">Page Views</span>
+                        <span class="analytics-stat-icon blue">▤</span>
+                    </div>
+
+                    <strong class="analytics-stat-value" id="pageViews">
+                        246,832
+                    </strong>
+
+                    <div class="analytics-stat-footer">
+                        <span class="analytics-trend positive">↑ 9.6%</span>
+                        <span>vs. previous period</span>
+                    </div>
+
+                </article>
+
+
+                <article class="analytics-stat">
+
+                    <div class="analytics-stat-top">
+                        <span class="analytics-stat-label">Bounce Rate</span>
+                        <span class="analytics-stat-icon orange">↗</span>
+                    </div>
+
+                    <strong class="analytics-stat-value" id="bounceRate">
+                        32.8%
+                    </strong>
+
+                    <div class="analytics-stat-footer">
+                        <span class="analytics-trend positive">↓ 2.4%</span>
+                        <span>vs. previous period</span>
+                    </div>
+
+                </article>
+
+
+                <article class="analytics-stat">
+
+                    <div class="analytics-stat-top">
+                        <span class="analytics-stat-label">Avg. Session Duration</span>
+                        <span class="analytics-stat-icon green">◷</span>
+                    </div>
+
+                    <strong class="analytics-stat-value" id="sessionDuration">
+                        4m 32s
+                    </strong>
+
+                    <div class="analytics-stat-footer">
+                        <span class="analytics-trend positive">↑ 8.3%</span>
+                        <span>vs. previous period</span>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- =====================================
+                 REVENUE + TRAFFIC
+            ====================================== -->
+
+            <section class="analytics-grid">
+
+                <!-- REVENUE PERFORMANCE -->
+
+                <article class="analytics-panel">
+
+                    <div class="analytics-panel-heading">
+
+                        <div>
+                            <h2>Revenue Performance</h2>
+                            <p>Analyze your revenue growth over time.</p>
+                        </div>
+
+                        <div class="analytics-period" id="chartPeriods">
+                            <button data-period="week">Week</button>
+                            <button data-period="month" class="active">Month</button>
+                            <button data-period="year">Year</button>
+                        </div>
+
+                    </div>
+
+                    <div class="revenue-total">
+                        <strong id="revenueAmount">$48,294.00</strong>
+                        <span>↑ 12.8%</span>
+                    </div>
+
+                    <div class="analytics-chart">
+
+                        <svg viewBox="0 0 700 205"
+                            preserveAspectRatio="none"
+                            role="img"
+                            aria-label="Revenue performance chart">
+
+                            <defs>
+                                <linearGradient id="analyticsGradient"
+                                    x1="0" y1="0" x2="0" y2="1">
+
+                                    <stop offset="0%"
+                                        stop-color="#9a85ff"
+                                        stop-opacity=".28"/>
+
+                                    <stop offset="100%"
+                                        stop-color="#9a85ff"
+                                        stop-opacity="0"/>
+
+                                </linearGradient>
+                            </defs>
+
+                            <g class="analytics-chart-grid">
+                                <line x1="0" y1="10" x2="700" y2="10"/>
+                                <line x1="0" y1="50" x2="700" y2="50"/>
+                                <line x1="0" y1="90" x2="700" y2="90"/>
+                                <line x1="0" y1="130" x2="700" y2="130"/>
+                                <line x1="0" y1="170" x2="700" y2="170"/>
+                            </g>
+
+                            <path id="revenueArea"
+                                class="analytics-chart-area"
+                                d="M0 150 L70 130 L140 140 L210 100 L280 115 L350 80 L420 95 L490 50 L560 70 L630 30 L700 20 L700 190 L0 190 Z"/>
+
+                            <path id="revenueLine"
+                                class="analytics-chart-line"
+                                d="M0 150 L70 130 L140 140 L210 100 L280 115 L350 80 L420 95 L490 50 L560 70 L630 30 L700 20"/>
+
+                        </svg>
+
+                        <div class="analytics-chart-labels" id="chartLabels">
+                            <span>01</span>
+                            <span>05</span>
+                            <span>10</span>
+                            <span>15</span>
+                            <span>20</span>
+                            <span>25</span>
+                            <span>30</span>
+                        </div>
+
+                    </div>
+
+                    <div class="analytics-legend">
+                        <span><i></i> Revenue</span>
+                        <span><i class="previous"></i> Previous Period</span>
+                    </div>
+
+                </article>
+
+
+                <!-- TRAFFIC SOURCES -->
+
+                <article class="analytics-panel">
+
+                    <div class="analytics-panel-heading">
+                        <div>
+                            <h2>Traffic Acquisition</h2>
+                            <p>Where your visitors come from.</p>
+                        </div>
+
+                        <button class="more-button"
+                            aria-label="More options">···</button>
+                    </div>
+
+                    <div class="traffic-chart-wrap">
+
+                        <div class="analytics-donut">
+
+                            <div class="analytics-donut-center">
+                                <strong>84.2k</strong>
+                                <span>Total Visitors</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="source-list">
+
+                        <div class="source-item">
+                            <span class="source-name">
+                                <i class="source-dot" style="background:#927bf7"></i>
+                                Direct
+                            </span>
+                            <strong>38%</strong>
+                        </div>
+
+                        <div class="source-item">
+                            <span class="source-name">
+                                <i class="source-dot" style="background:#559ce9"></i>
+                                Organic Search
+                            </span>
+                            <strong>27%</strong>
+                        </div>
+
+                        <div class="source-item">
+                            <span class="source-name">
+                                <i class="source-dot" style="background:#42c995"></i>
+                                Social Media
+                            </span>
+                            <strong>18%</strong>
+                        </div>
+
+                        <div class="source-item">
+                            <span class="source-name">
+                                <i class="source-dot" style="background:#f5a45e"></i>
+                                Referral
+                            </span>
+                            <strong>11%</strong>
+                        </div>
+
+                        <div class="source-item">
+                            <span class="source-name">
+                                <i class="source-dot" style="background:#e16b92"></i>
+                                Paid Ads
+                            </span>
+                            <strong>6%</strong>
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- =====================================
+                 AUDIENCE INSIGHTS
+            ====================================== -->
+
+            <section>
+
+                <div class="analytics-panel-heading">
+                    <div>
+                        <h2>Audience Insights</h2>
+                        <p>Understand your audience and their behavior.</p>
+                    </div>
+                </div>
+
+                <div class="audience-grid">
+
+                    <!-- NEW VS RETURNING -->
+
+                    <article class="audience-card">
+
+                        <h3>Visitor Type</h3>
+                        <p>New and returning visitors.</p>
+
+                        <div class="audience-big-number">84,254</div>
+                        <div class="audience-subtitle">Total unique visitors</div>
+
+                        <div class="audience-progress">
+                            <span style="width:64%; background:#927bf7"></span>
+                            <span style="width:36%; background:#559ce9"></span>
+                        </div>
+
+                        <div class="audience-legend">
+
+                            <div class="audience-legend-item">
+                                <span>
+                                    <i class="source-dot" style="background:#927bf7"></i>
+                                    New Visitors
+                                </span>
+                                <strong>64%</strong>
+                            </div>
+
+                            <div class="audience-legend-item">
+                                <span>
+                                    <i class="source-dot" style="background:#559ce9"></i>
+                                    Returning Visitors
+                                </span>
+                                <strong>36%</strong>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- DEVICE DISTRIBUTION -->
+
+                    <article class="audience-card">
+
+                        <h3>Device Distribution</h3>
+                        <p>Devices used by your visitors.</p>
+
+                        <div class="audience-big-number">3 Devices</div>
+                        <div class="audience-subtitle">Device categories</div>
+
+                        <div class="audience-progress">
+                            <span style="width:58%; background:#927bf7"></span>
+                            <span style="width:32%; background:#559ce9"></span>
+                            <span style="width:10%; background:#42c995"></span>
+                        </div>
+
+                        <div class="audience-legend">
+
+                            <div class="audience-legend-item">
+                                <span>
+                                    <i class="source-dot" style="background:#927bf7"></i>
+                                    Desktop
+                                </span>
+                                <strong>58%</strong>
+                            </div>
+
+                            <div class="audience-legend-item">
+                                <span>
+                                    <i class="source-dot" style="background:#559ce9"></i>
+                                    Mobile
+                                </span>
+                                <strong>32%</strong>
+                            </div>
+
+                            <div class="audience-legend-item">
+                                <span>
+                                    <i class="source-dot" style="background:#42c995"></i>
+                                    Tablet
+                                </span>
+                                <strong>10%</strong>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- TOP COUNTRIES -->
+
+                    <article class="audience-card">
+
+                        <h3>Top Countries</h3>
+                        <p>Visitors by geographic location.</p>
+
+                        <div class="country-list">
+
+                            <div class="country-item">
+                                <strong>United States</strong>
+                                <span>32%</span>
+                                <div class="country-bar">
+                                    <span style="width:32%"></span>
+                                </div>
+                            </div>
+
+                            <div class="country-item">
+                                <strong>United Kingdom</strong>
+                                <span>24%</span>
+                                <div class="country-bar">
+                                    <span style="width:24%"></span>
+                                </div>
+                            </div>
+
+                            <div class="country-item">
+                                <strong>Germany</strong>
+                                <span>18%</span>
+                                <div class="country-bar">
+                                    <span style="width:18%"></span>
+                                </div>
+                            </div>
+
+                            <div class="country-item">
+                                <strong>Indonesia</strong>
+                                <span>15%</span>
+                                <div class="country-bar">
+                                    <span style="width:15%"></span>
+                                </div>
+                            </div>
+
+                            <div class="country-item">
+                                <strong>Others</strong>
+                                <span>11%</span>
+                                <div class="country-bar">
+                                    <span style="width:11%"></span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 TOP PERFORMING PAGES
+            ====================================== -->
+
+            <section class="analytics-panel">
+
+                <div class="analytics-panel-heading">
+
+                    <div>
+                        <h2>Top Performing Pages</h2>
+                        <p>Discover which pages attract the most engagement.</p>
+                    </div>
+
+                    <button class="text-button" id="viewPagesButton">
+                        View Report <span>→</span>
+                    </button>
+
+                </div>
+
+                <div class="analytics-table-wrap">
+
+                    <table class="analytics-table">
+
+                        <thead>
+                            <tr>
+                                <th>PAGE</th>
+                                <th>PAGE VIEWS</th>
+                                <th>UNIQUE VISITORS</th>
+                                <th>BOUNCE RATE</th>
+                                <th>CONVERSION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="topPagesTable">
+
+                            <tr>
+                                <td>
+                                    <span class="page-name">Homepage</span>
+                                    <span class="page-url">/home</span>
+                                </td>
+                                <td>48,294</td>
+                                <td>32,840</td>
+                                <td>28.4%</td>
+                                <td class="table-positive">4.82%</td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <span class="page-name">Product Overview</span>
+                                    <span class="page-url">/products</span>
+                                </td>
+                                <td>36,182</td>
+                                <td>24,610</td>
+                                <td>31.2%</td>
+                                <td class="table-positive">3.96%</td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <span class="page-name">Pricing</span>
+                                    <span class="page-url">/pricing</span>
+                                </td>
+                                <td>24,830</td>
+                                <td>18,420</td>
+                                <td>35.8%</td>
+                                <td class="table-positive">3.42%</td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <span class="page-name">Blog & Resources</span>
+                                    <span class="page-url">/blog</span>
+                                </td>
+                                <td>18,624</td>
+                                <td>14,280</td>
+                                <td>42.6%</td>
+                                <td class="table-negative">1.84%</td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <span class="page-name">Contact</span>
+                                    <span class="page-url">/contact</span>
+                                </td>
+                                <td>12,480</td>
+                                <td>9,840</td>
+                                <td>26.5%</td>
+                                <td class="table-positive">5.12%</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="footer">
+                <span>© 2026 Codexa. All rights reserved.</span>
+
+                <div>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <span>Made for better workflows.</span>
+                </div>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-icon">✓</span>
+    <span id="toastMessage">Action completed successfully.</span>
+</div>
+
+
+<!-- =========================================
+     ANALYTICS JAVASCRIPT
+========================================== -->
+
+<script src="assets/js/app.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* =====================================
+       DATE DISPLAY
+    ===================================== */
+
+    const currentDate = document.getElementById("currentDate");
+
+    if (currentDate) {
+        const today = new Date();
+
+        currentDate.textContent = today.toLocaleDateString("en-US", {
+            weekday: "long",
+            month: "long",
+            day: "numeric",
+            year: "numeric"
+        }).toUpperCase();
+    }
+
+
+    /* =====================================
+       REVENUE CHART DATA
+    ===================================== */
+
+    const chartData = {
+
+        week: {
+            revenue: "$12,840.00",
+            line: "M0 150 L100 130 L200 145 L300 95 L400 110 L500 65 L600 80 L700 25",
+            area: "M0 150 L100 130 L200 145 L300 95 L400 110 L500 65 L600 80 L700 25 L700 190 L0 190 Z",
+            labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+        },
+
+        month: {
+            revenue: "$48,294.00",
+            line: "M0 150 L70 130 L140 140 L210 100 L280 115 L350 80 L420 95 L490 50 L560 70 L630 30 L700 20",
+            area: "M0 150 L70 130 L140 140 L210 100 L280 115 L350 80 L420 95 L490 50 L560 70 L630 30 L700 20 L700 190 L0 190 Z",
+            labels: ["01", "05", "10", "15", "20", "25", "30"]
+        },
+
+        year: {
+            revenue: "$584,920.00",
+            line: "M0 160 L60 145 L120 130 L180 145 L240 100 L300 115 L360 85 L420 95 L480 55 L540 65 L600 35 L700 15",
+            area: "M0 160 L60 145 L120 130 L180 145 L240 100 L300 115 L360 85 L420 95 L480 55 L540 65 L600 35 L700 15 L700 190 L0 190 Z",
+            labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"]
+        }
+
+    };
+
+
+    const revenueLine = document.getElementById("revenueLine");
+    const revenueArea = document.getElementById("revenueArea");
+    const revenueAmount = document.getElementById("revenueAmount");
+    const chartLabels = document.getElementById("chartLabels");
+    const periodButtons = document.querySelectorAll("#chartPeriods button");
+
+
+    function updateChart(period) {
+
+        const data = chartData[period];
+
+        if (!data) return;
+
+        revenueLine.setAttribute("d", data.line);
+        revenueArea.setAttribute("d", data.area);
+
+        revenueAmount.textContent = data.revenue;
+
+        chartLabels.innerHTML = data.labels
+            .map(label => `<span>${label}</span>`)
+            .join("");
+
+        periodButtons.forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.dataset.period === period
+            );
+        });
+
+    }
+
+
+    periodButtons.forEach(button => {
+
+        button.addEventListener("click", function () {
+            updateChart(this.dataset.period);
+        });
+
+    });
+
+
+    /* =====================================
+       DATE RANGE FILTER
+    ===================================== */
+
+    const dateRange = document.getElementById("dateRange");
+
+    const rangeData = {
+
+        7: {
+            visitors: "18,420",
+            views: "52,840",
+            bounce: "34.2%",
+            duration: "4m 12s"
+        },
+
+        30: {
+            visitors: "84,254",
+            views: "246,832",
+            bounce: "32.8%",
+            duration: "4m 32s"
+        },
+
+        90: {
+            visitors: "248,620",
+            views: "724,180",
+            bounce: "31.6%",
+            duration: "4m 48s"
+        },
+
+        365: {
+            visitors: "984,520",
+            views: "2,840,620",
+            bounce: "30.4%",
+            duration: "5m 06s"
+        }
+
+    };
+
+
+    dateRange.addEventListener("change", function () {
+
+        const data = rangeData[this.value];
+
+        if (!data) return;
+
+        document.getElementById("totalVisitors").textContent = data.visitors;
+        document.getElementById("pageViews").textContent = data.views;
+        document.getElementById("bounceRate").textContent = data.bounce;
+        document.getElementById("sessionDuration").textContent = data.duration;
+
+        showToast("Analytics period updated.");
+
+    });
+
+
+    /* =====================================
+       EXPORT REPORT CSV
+    ===================================== */
+
+    const exportButton = document.getElementById("exportReport");
+
+    exportButton.addEventListener("click", function () {
+
+        const rows = [
+            ["Metric", "Value"],
+            ["Total Visitors", document.getElementById("totalVisitors").textContent],
+            ["Page Views", document.getElementById("pageViews").textContent],
+            ["Bounce Rate", document.getElementById("bounceRate").textContent],
+            ["Average Session Duration", document.getElementById("sessionDuration").textContent],
+            ["Revenue", revenueAmount.textContent]
+        ];
+
+        const csv = rows
+            .map(row => row.map(value => `"${value}"`).join(","))
+            .join("\n");
+
+        const blob = new Blob([csv], {
+            type: "text/csv;charset=utf-8;"
+        });
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "codexa-analytics-report.csv";
+
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        URL.revokeObjectURL(url);
+
+        showToast("Analytics report exported successfully.");
+
+    });
+
+
+    /* =====================================
+       TOAST NOTIFICATION
+    ===================================== */
+
+    function showToast(message) {
+
+        const toast = document.getElementById("toast");
+        const toastMessage = document.getElementById("toastMessage");
+
+        if (!toast || !toastMessage) return;
+
+        toastMessage.textContent = message;
+
+        toast.classList.add("show");
+
+        clearTimeout(window.analyticsToastTimer);
+
+        window.analyticsToastTimer = setTimeout(() => {
+            toast.classList.remove("show");
+        }, 3000);
+
+    }
+
+
+    /* =====================================
+       VIEW REPORT BUTTON
+    ===================================== */
+
+    document.getElementById("viewPagesButton")
+        .addEventListener("click", function () {
+            showToast("Page performance report is currently in demo mode.");
+        });
+
+
+    /* =====================================
+       SEARCH INTERACTION
+    ===================================== */
+
+    const searchInput = document.getElementById("searchInput");
+
+    if (searchInput) {
+
+        searchInput.addEventListener("input", function () {
+
+            const keyword = this.value.toLowerCase();
+
+            document.querySelectorAll("#topPagesTable tr")
+                .forEach(row => {
+
+                    row.style.display = row.textContent
+                        .toLowerCase()
+                        .includes(keyword) ? "" : "none";
+
+                });
+
+        });
+
+    }
+
+
+    /* =====================================
+       KEYBOARD SHORTCUT
+    ===================================== */
+
+    document.addEventListener("keydown", function (event) {
+
+        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+
+            event.preventDefault();
+
+            searchInput.focus();
+
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>
