@@ -1,0 +1,753 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d12">
+
+    <title>Help Center | Codexa Nexus Dashboard</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/help.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">C</div>
+            <span>codexa<span class="brand-light">.</span></span>
+        </div>
+
+        <div class="workspace">
+            <div class="workspace-avatar">N</div>
+            <div class="workspace-info">
+                <strong>Nexus Workspace</strong>
+                <span>Personal Workspace</span>
+            </div>
+            <span class="workspace-arrow">⌄</span>
+        </div>
+
+        <div class="nav-section">
+            <span class="nav-label">WORKSPACE</span>
+
+            <nav class="nav-menu">
+
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon">◫</span>
+                    <span>Overview</span>
+                </a>
+
+                <a href="analytics.html" class="nav-item">
+                    <span class="nav-icon">▥</span>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="projects.html" class="nav-item">
+                    <span class="nav-icon">▦</span>
+                    <span>Projects</span>
+                    <span class="nav-count">8</span>
+                </a>
+
+                <a href="team.html" class="nav-item">
+                    <span class="nav-icon">♙</span>
+                    <span>Team</span>
+                </a>
+
+                <a href="customers.html" class="nav-item">
+                    <span class="nav-icon">♧</span>
+                    <span>Customers</span>
+                </a>
+
+                <a href="invoices.html" class="nav-item">
+                    <span class="nav-icon">▤</span>
+                    <span>Invoices</span>
+                </a>
+
+                <a href="messages.html" class="nav-item">
+                    <span class="nav-icon">✉</span>
+                    <span>Messages</span>
+                    <span class="notification-dot"></span>
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="nav-section">
+            <span class="nav-label">PREFERENCES</span>
+
+            <nav class="nav-menu">
+
+                <a href="settings.html" class="nav-item">
+                    <span class="nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+                <a href="help.html" class="nav-item active">
+                    <span class="nav-icon">?</span>
+                    <span>Help Center</span>
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="upgrade-card">
+                <div class="upgrade-icon">✦</div>
+                <strong>Upgrade your plan</strong>
+                <p>Unlock more features and take your workspace further.</p>
+
+                <button class="upgrade-button" id="upgradeButton">
+                    Explore Plans <span>→</span>
+                </button>
+            </div>
+
+            <div class="profile">
+                <div class="profile-avatar">JD</div>
+
+                <div class="profile-info">
+                    <strong>James Davidson</strong>
+                    <span>Administrator</span>
+                </div>
+
+                <button class="profile-menu" aria-label="Profile menu">···</button>
+            </div>
+
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+                <div class="breadcrumb">
+                    Workspace <span>/</span> <strong>Help Center</strong>
+                </div>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <label class="search-box">
+                    <span>⌕</span>
+                    <input type="search" id="globalSearch" placeholder="Search anything...">
+                    <kbd>⌘ K</kbd>
+                </label>
+
+                <button class="icon-button" id="notificationButton" aria-label="Notifications">♧<i></i></button>
+                <button class="icon-button" id="helpButton" aria-label="Help">?</button>
+
+                <div class="topbar-avatar">JD</div>
+
+            </div>
+
+        </header>
+
+        <!-- CONTENT -->
+        <div class="content-wrapper">
+
+            <div class="help-content">
+
+                <!-- PAGE HEADING -->
+                <section class="help-heading">
+
+                    <div>
+                        <div class="eyebrow">SUPPORT / RESOURCES</div>
+                        <h1>Help Center</h1>
+                        <p>Find answers, explore helpful resources, and learn how to make the most of Codexa Nexus.</p>
+                    </div>
+
+                </section>
+
+                <!-- HERO -->
+                <section class="help-hero">
+
+                    <div class="help-hero-content">
+
+                        <span class="help-hero-label">
+                            ✦ CODExA SUPPORT
+                        </span>
+
+                        <h2>How can we help you?</h2>
+
+                        <p>
+                            Search for answers, browse helpful articles, or explore common topics to get the most out of your workspace.
+                        </p>
+
+                        <label class="help-search">
+                            <span>⌕</span>
+                            <input type="search" id="helpSearch" placeholder="Search for articles, topics, or questions...">
+                            <kbd>ENTER</kbd>
+                        </label>
+
+                    </div>
+
+                </section>
+
+                <!-- SEARCH RESULTS -->
+                <section class="help-search-results" id="helpSearchResults">
+
+                    <h3>Search Results</h3>
+
+                    <div id="helpSearchResultList"></div>
+
+                </section>
+
+                <!-- POPULAR TOPICS -->
+                <section>
+
+                    <div class="help-section-heading">
+                        <h2>Popular Topics</h2>
+                        <span class="muted">Explore help categories</span>
+                    </div>
+
+                    <div class="help-topics">
+
+                        <button class="help-topic" data-topic="getting-started">
+                            <span class="help-topic-icon">⌂</span>
+
+                            <span>
+                                <strong>Getting Started</strong>
+                                <p>Learn the basics and set up your workspace.</p>
+                                <small>Explore guides →</small>
+                            </span>
+                        </button>
+
+                        <button class="help-topic" data-topic="projects">
+                            <span class="help-topic-icon">▦</span>
+
+                            <span>
+                                <strong>Projects</strong>
+                                <p>Manage projects, progress, and activities.</p>
+                                <small>Explore guides →</small>
+                            </span>
+                        </button>
+
+                        <button class="help-topic" data-topic="team">
+                            <span class="help-topic-icon">♙</span>
+
+                            <span>
+                                <strong>Team Management</strong>
+                                <p>Learn about team members and collaboration.</p>
+                                <small>Explore guides →</small>
+                            </span>
+                        </button>
+
+                        <button class="help-topic" data-topic="customers">
+                            <span class="help-topic-icon">♧</span>
+
+                            <span>
+                                <strong>Customers</strong>
+                                <p>Organize customer information and records.</p>
+                                <small>Explore guides →</small>
+                            </span>
+                        </button>
+
+                        <button class="help-topic" data-topic="invoices">
+                            <span class="help-topic-icon">▤</span>
+
+                            <span>
+                                <strong>Invoices</strong>
+                                <p>Understand invoice records and payment status.</p>
+                                <small>Explore guides →</small>
+                            </span>
+                        </button>
+
+                        <button class="help-topic" data-topic="settings">
+                            <span class="help-topic-icon">⚙</span>
+
+                            <span>
+                                <strong>Account Settings</strong>
+                                <p>Customize your account and preferences.</p>
+                                <small>Explore guides →</small>
+                            </span>
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <!-- FAQ AND QUICK LINKS -->
+                <div class="help-main-grid">
+
+                    <section class="help-panel">
+
+                        <div class="help-panel-header">
+                            <h2>Frequently Asked Questions</h2>
+                            <span>Common questions</span>
+                        </div>
+
+                        <div class="faq-list" id="faqList">
+
+                            <div class="faq-item" data-topic="getting-started">
+
+                                <button class="faq-question">
+                                    <span>What is Codexa Nexus Dashboard?</span>
+                                    <span>+</span>
+                                </button>
+
+                                <div class="faq-answer">
+                                    Codexa Nexus Dashboard is a dashboard interface designed to help users manage workspace activities, projects, team information, customers, invoices, and messages from one central location.
+                                </div>
+
+                            </div>
+
+                            <div class="faq-item" data-topic="getting-started">
+
+                                <button class="faq-question">
+                                    <span>How do I navigate between dashboard pages?</span>
+                                    <span>+</span>
+                                </button>
+
+                                <div class="faq-answer">
+                                    Use the sidebar navigation on the left side of the dashboard. Select a menu item such as Overview, Analytics, Projects, Team, Customers, Invoices, or Messages to open its corresponding page.
+                                </div>
+
+                            </div>
+
+                            <div class="faq-item" data-topic="projects">
+
+                                <button class="faq-question">
+                                    <span>How can I manage my projects?</span>
+                                    <span>+</span>
+                                </button>
+
+                                <div class="faq-answer">
+                                    Open the Projects page from the sidebar to review project information and use the available project controls. The available functionality depends on the current implementation of your dashboard.
+                                </div>
+
+                            </div>
+
+                            <div class="faq-item" data-topic="team">
+
+                                <button class="faq-question">
+                                    <span>Can I manage team members?</span>
+                                    <span>+</span>
+                                </button>
+
+                                <div class="faq-answer">
+                                    The Team page provides an interface for viewing and organizing team member information. Features such as invitations, permissions, and account management require a connected backend.
+                                </div>
+
+                            </div>
+
+                            <div class="faq-item" data-topic="customers">
+
+                                <button class="faq-question">
+                                    <span>Where can I find customer information?</span>
+                                    <span>+</span>
+                                </button>
+
+                                <div class="faq-answer">
+                                    Open the Customers page from the sidebar. You can use the customer directory to review customer details and the available management controls.
+                                </div>
+
+                            </div>
+
+                            <div class="faq-item" data-topic="invoices">
+
+                                <button class="faq-question">
+                                    <span>Can I export invoice information?</span>
+                                    <span>+</span>
+                                </button>
+
+                                <div class="faq-answer">
+                                    If the invoice page includes an export feature, use its export control to download the available invoice records. Exported information reflects the data currently implemented in the dashboard.
+                                </div>
+
+                            </div>
+
+                            <div class="faq-item" data-topic="settings">
+
+                                <button class="faq-question">
+                                    <span>How do I update my account preferences?</span>
+                                    <span>+</span>
+                                </button>
+
+                                <div class="faq-answer">
+                                    Open Settings from the sidebar. You can review profile information, workspace preferences, appearance options, notification preferences, and security settings.
+                                </div>
+
+                            </div>
+
+                            <div class="faq-item" data-topic="settings">
+
+                                <button class="faq-question">
+                                    <span>Are my settings saved automatically?</span>
+                                    <span>+</span>
+                                </button>
+
+                                <div class="faq-answer">
+                                    The current demonstration version saves supported settings in your browser using local storage. These preferences are not automatically synchronized with a server or other devices.
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="faq-empty" id="faqEmpty">
+                            No questions found for this category.
+                        </div>
+
+                    </section>
+
+                    <!-- QUICK LINKS -->
+                    <div style="display:flex; flex-direction:column; gap:15px;">
+
+                        <section class="help-panel">
+
+                            <div class="help-panel-header">
+                                <h2>Quick Links</h2>
+                                <span>Shortcuts</span>
+                            </div>
+
+                            <div class="quick-links">
+
+                                <a href="index.html" class="quick-link">
+                                    <span class="quick-link-icon">◫</span>
+                                    <span>Dashboard Overview</span>
+                                    <span>→</span>
+                                </a>
+
+                                <a href="analytics.html" class="quick-link">
+                                    <span class="quick-link-icon">▥</span>
+                                    <span>Analytics</span>
+                                    <span>→</span>
+                                </a>
+
+                                <a href="projects.html" class="quick-link">
+                                    <span class="quick-link-icon">▦</span>
+                                    <span>Projects</span>
+                                    <span>→</span>
+                                </a>
+
+                                <a href="customers.html" class="quick-link">
+                                    <span class="quick-link-icon">♧</span>
+                                    <span>Customers</span>
+                                    <span>→</span>
+                                </a>
+
+                                <a href="settings.html" class="quick-link">
+                                    <span class="quick-link-icon">⚙</span>
+                                    <span>Account Settings</span>
+                                    <span>→</span>
+                                </a>
+
+                            </div>
+
+                        </section>
+
+                        <!-- GETTING STARTED -->
+                        <section class="help-panel">
+
+                            <div class="help-panel-header">
+                                <h2>Getting Started</h2>
+                                <span>Quick guide</span>
+                            </div>
+
+                            <div class="getting-started">
+
+                                <div class="getting-step">
+                                    <span class="getting-step-number">01</span>
+
+                                    <div>
+                                        <strong>Explore Overview</strong>
+                                        <p>Start with the dashboard overview and review the main information.</p>
+                                    </div>
+                                </div>
+
+                                <div class="getting-step">
+                                    <span class="getting-step-number">02</span>
+
+                                    <div>
+                                        <strong>Review Your Projects</strong>
+                                        <p>Explore project information and track available activities.</p>
+                                    </div>
+                                </div>
+
+                                <div class="getting-step">
+                                    <span class="getting-step-number">03</span>
+
+                                    <div>
+                                        <strong>Manage Your Workspace</strong>
+                                        <p>Review customers, team information, and workspace settings.</p>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                </div>
+
+                <!-- SUPPORT -->
+                <section class="support-card">
+
+                    <div>
+                        <h2>Still need help?</h2>
+                        <p>
+                            If you cannot find the answer you are looking for, reach out to the support team or visit the product documentation.
+                        </p>
+                    </div>
+
+                    <button class="support-button" id="contactSupport">
+                        Contact Support →
+                    </button>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+</div>
+
+<script src="assets/js/app.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // =====================================
+    // FAQ ACCORDION
+    // =====================================
+
+    const faqItems = document.querySelectorAll(".faq-item");
+
+    faqItems.forEach(item => {
+
+        const question = item.querySelector(".faq-question");
+
+        question.addEventListener("click", () => {
+
+            const isOpen = item.classList.contains("open");
+
+            item.classList.toggle("open", !isOpen);
+
+            question.setAttribute("aria-expanded", String(!isOpen));
+
+        });
+
+    });
+
+    // =====================================
+    // TOPIC FILTER
+    // =====================================
+
+    const topicButtons = document.querySelectorAll("[data-topic]");
+    const faqEmpty = document.getElementById("faqEmpty");
+
+    function filterFAQ(topic) {
+
+        let visibleCount = 0;
+
+        faqItems.forEach(item => {
+
+            const matches = topic === "all" || item.dataset.topic === topic;
+
+            item.style.display = matches ? "" : "none";
+
+            if (!matches) {
+                item.classList.remove("open");
+            } else {
+                visibleCount++;
+            }
+
+        });
+
+        faqEmpty.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    topicButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const topic = button.dataset.topic;
+
+            filterFAQ(topic);
+
+            document.querySelector(".help-main-grid").scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        });
+
+    });
+
+    // =====================================
+    // HELP SEARCH
+    // =====================================
+
+    const helpSearch = document.getElementById("helpSearch");
+    const searchResults = document.getElementById("helpSearchResults");
+    const searchResultList = document.getElementById("helpSearchResultList");
+
+    const helpArticles = [
+        {
+            title: "Getting Started with Codexa Nexus",
+            description: "Understand the dashboard layout and learn how to navigate the workspace.",
+            topic: "getting-started"
+        },
+        {
+            title: "Navigating Dashboard Pages",
+            description: "Learn how to use the sidebar to access different dashboard pages.",
+            topic: "getting-started"
+        },
+        {
+            title: "Managing Projects",
+            description: "Explore project information and available project management controls.",
+            topic: "projects"
+        },
+        {
+            title: "Managing Team Members",
+            description: "Learn about the team page and collaboration features.",
+            topic: "team"
+        },
+        {
+            title: "Managing Customer Records",
+            description: "Find customer information and explore customer management features.",
+            topic: "customers"
+        },
+        {
+            title: "Understanding Invoices",
+            description: "Learn about invoice records, payment status, and available exports.",
+            topic: "invoices"
+        },
+        {
+            title: "Customizing Workspace Settings",
+            description: "Update your profile, workspace preferences, and appearance settings.",
+            topic: "settings"
+        },
+        {
+            title: "Saving Preferences",
+            description: "Understand how browser-based settings are stored in this demo.",
+            topic: "settings"
+        }
+    ];
+
+    function performHelpSearch() {
+
+        const query = helpSearch.value.trim().toLowerCase();
+
+        if (!query) {
+            searchResults.classList.remove("active");
+            return;
+        }
+
+        const results = helpArticles.filter(article => {
+
+            return (
+                article.title.toLowerCase().includes(query) ||
+                article.description.toLowerCase().includes(query) ||
+                article.topic.toLowerCase().includes(query)
+            );
+
+        });
+
+        searchResults.classList.add("active");
+        searchResultList.innerHTML = "";
+
+        if (results.length === 0) {
+
+            searchResultList.innerHTML = `
+                <p class="help-search-no-results">
+                    No articles found. Try another keyword.
+                </p>
+            `;
+
+            return;
+        }
+
+        results.forEach(article => {
+
+            const result = document.createElement("div");
+
+            result.className = "help-search-result";
+
+            const title = document.createElement("strong");
+            title.textContent = article.title;
+
+            const description = document.createElement("p");
+            description.textContent = article.description;
+
+            result.append(title, description);
+
+            searchResultList.appendChild(result);
+
+        });
+
+    }
+
+    helpSearch.addEventListener("input", performHelpSearch);
+
+    helpSearch.addEventListener("keydown", event => {
+
+        if (event.key === "Enter") {
+            performHelpSearch();
+
+            searchResults.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        }
+
+        if (event.key === "Escape") {
+            helpSearch.value = "";
+            searchResults.classList.remove("active");
+        }
+
+    });
+
+    // =====================================
+    // CONTACT SUPPORT
+    // =====================================
+
+    document.getElementById("contactSupport").addEventListener("click", () => {
+
+        alert(
+            "Thank you for your interest in Codexa Nexus Support.\n\n" +
+            "The support contact channel has not been configured yet.\n" +
+            "Please connect your preferred support email or ticketing service."
+        );
+
+    });
+
+    // =====================================
+    // GLOBAL SEARCH SHORTCUT
+    // =====================================
+
+    document.addEventListener("keydown", event => {
+
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+
+            event.preventDefault();
+
+            helpSearch.focus();
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>

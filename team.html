@@ -1,0 +1,846 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d12">
+    <title>Team | Codexa Nexus Dashboard</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/team.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">C</div>
+            <span>codexa<span class="brand-light">.</span></span>
+        </div>
+
+        <div class="workspace">
+            <div class="workspace-avatar">N</div>
+            <div class="workspace-info">
+                <strong>Nexus Workspace</strong>
+                <span>Personal Workspace</span>
+            </div>
+            <span class="workspace-arrow">⌄</span>
+        </div>
+
+        <div class="nav-section">
+            <span class="nav-label">WORKSPACE</span>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon">◫</span>
+                    <span>Overview</span>
+                </a>
+
+                <a href="analytics.html" class="nav-item">
+                    <span class="nav-icon">▥</span>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="projects.html" class="nav-item">
+                    <span class="nav-icon">▦</span>
+                    <span>Projects</span>
+                    <span class="nav-count">8</span>
+                </a>
+
+                <a href="team.html" class="nav-item active">
+                    <span class="nav-icon">♙</span>
+                    <span>Team</span>
+                </a>
+
+                <a href="customers.html" class="nav-item">
+                    <span class="nav-icon">♧</span>
+                    <span>Customers</span>
+                </a>
+
+                <a href="invoices.html" class="nav-item">
+                    <span class="nav-icon">▤</span>
+                    <span>Invoices</span>
+                </a>
+
+                <a href="messages.html" class="nav-item">
+                    <span class="nav-icon">✉</span>
+                    <span>Messages</span>
+                    <span class="notification-dot"></span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="nav-section">
+            <span class="nav-label">PREFERENCES</span>
+
+            <nav class="nav-menu">
+                <a href="settings.html" class="nav-item">
+                    <span class="nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+                <a href="help.html" class="nav-item">
+                    <span class="nav-icon">?</span>
+                    <span>Help Center</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="upgrade-card">
+                <div class="upgrade-icon">✦</div>
+                <strong>Upgrade your plan</strong>
+                <p>Unlock more features and take your workspace further.</p>
+                <button class="upgrade-button" id="upgradeButton">
+                    Explore Plans <span>→</span>
+                </button>
+            </div>
+
+            <div class="profile">
+                <div class="profile-avatar">JD</div>
+                <div class="profile-info">
+                    <strong>James Davidson</strong>
+                    <span>Administrator</span>
+                </div>
+                <button class="profile-menu" aria-label="Profile menu">···</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+                <div class="breadcrumb">
+                    Workspace <span>/</span> <strong>Team</strong>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+                <label class="search-box">
+                    <span>⌕</span>
+                    <input type="search" id="searchInput" placeholder="Search anything...">
+                    <kbd>⌘ K</kbd>
+                </label>
+
+                <button class="icon-button" id="notificationButton" aria-label="Notifications">♧<i></i></button>
+                <button class="icon-button" id="helpButton" aria-label="Help">?</button>
+                <div class="topbar-avatar">JD</div>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="team-content">
+
+                <!-- PAGE HEADING -->
+                <section class="team-heading">
+                    <div>
+                        <div class="eyebrow">WORKSPACE / TEAM MANAGEMENT</div>
+                        <h1>Team</h1>
+                        <p>Manage your team members, roles, and workspace collaboration.</p>
+                    </div>
+
+                    <div class="team-heading-actions">
+                        <button class="button button-secondary" id="exportTeam">
+                            ↓ <span>Export</span>
+                        </button>
+
+                        <button class="button button-primary" id="inviteButton">
+                            ＋ <span>Invite Member</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- STATISTICS -->
+                <section class="team-stats">
+
+                    <article class="team-stat">
+                        <div class="team-stat-top">
+                            <span class="team-stat-label">Total Members</span>
+                            <span class="team-stat-icon team-icon-purple">♙</span>
+                        </div>
+                        <strong class="team-stat-value" id="totalMembers">8</strong>
+                        <div class="team-stat-footer">
+                            <span class="team-positive">+2</span>
+                            <span>Compared to last month</span>
+                        </div>
+                    </article>
+
+                    <article class="team-stat">
+                        <div class="team-stat-top">
+                            <span class="team-stat-label">Active Members</span>
+                            <span class="team-stat-icon team-icon-green">✓</span>
+                        </div>
+                        <strong class="team-stat-value" id="activeMembers">6</strong>
+                        <div class="team-stat-footer">
+                            <span>Currently active in workspace</span>
+                        </div>
+                    </article>
+
+                    <article class="team-stat">
+                        <div class="team-stat-top">
+                            <span class="team-stat-label">Departments</span>
+                            <span class="team-stat-icon team-icon-blue">▦</span>
+                        </div>
+                        <strong class="team-stat-value" id="departmentCount">4</strong>
+                        <div class="team-stat-footer">
+                            <span>Across the organization</span>
+                        </div>
+                    </article>
+
+                    <article class="team-stat">
+                        <div class="team-stat-top">
+                            <span class="team-stat-label">Pending Invitations</span>
+                            <span class="team-stat-icon team-icon-orange">✉</span>
+                        </div>
+                        <strong class="team-stat-value" id="pendingMembers">1</strong>
+                        <div class="team-stat-footer">
+                            <span>Waiting for acceptance</span>
+                        </div>
+                    </article>
+
+                </section>
+
+                <!-- TEAM OVERVIEW -->
+                <section class="team-overview">
+
+                    <!-- DEPARTMENTS -->
+                    <article class="team-panel">
+                        <div class="team-panel-heading">
+                            <div>
+                                <h2>Department Overview</h2>
+                                <p>Team distribution by department</p>
+                            </div>
+                            <button class="team-panel-link" id="viewDepartments">View Details →</button>
+                        </div>
+
+                        <div class="department-list">
+
+                            <div class="department-item">
+                                <div class="department-info">
+                                    <span class="department-name">
+                                        <i class="department-dot department-design"></i>
+                                        Design
+                                    </span>
+                                    <span class="department-count">2 members · 25%</span>
+                                </div>
+                                <div class="department-track">
+                                    <div class="department-fill department-design" style="width:25%"></div>
+                                </div>
+                            </div>
+
+                            <div class="department-item">
+                                <div class="department-info">
+                                    <span class="department-name">
+                                        <i class="department-dot department-development"></i>
+                                        Development
+                                    </span>
+                                    <span class="department-count">3 members · 37.5%</span>
+                                </div>
+                                <div class="department-track">
+                                    <div class="department-fill department-development" style="width:37.5%"></div>
+                                </div>
+                            </div>
+
+                            <div class="department-item">
+                                <div class="department-info">
+                                    <span class="department-name">
+                                        <i class="department-dot department-marketing"></i>
+                                        Marketing
+                                    </span>
+                                    <span class="department-count">2 members · 25%</span>
+                                </div>
+                                <div class="department-track">
+                                    <div class="department-fill department-marketing" style="width:25%"></div>
+                                </div>
+                            </div>
+
+                            <div class="department-item">
+                                <div class="department-info">
+                                    <span class="department-name">
+                                        <i class="department-dot department-management"></i>
+                                        Management
+                                    </span>
+                                    <span class="department-count">1 member · 12.5%</span>
+                                </div>
+                                <div class="department-track">
+                                    <div class="department-fill department-management" style="width:12.5%"></div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </article>
+
+                    <!-- RECENT ACTIVITY -->
+                    <article class="team-panel">
+                        <div class="team-panel-heading">
+                            <div>
+                                <h2>Recent Activity</h2>
+                                <p>Latest team updates</p>
+                            </div>
+                            <button class="team-panel-link" id="viewActivity">View All →</button>
+                        </div>
+
+                        <div class="team-activity-list">
+
+                            <div class="team-activity">
+                                <div class="activity-avatar purple">AM</div>
+                                <div class="activity-description">
+                                    <strong>Alex Morgan</strong> joined the Design team.
+                                    <span class="activity-time">Today · 10:24 AM</span>
+                                </div>
+                            </div>
+
+                            <div class="team-activity">
+                                <div class="activity-avatar blue">JD</div>
+                                <div class="activity-description">
+                                    <strong>James Davidson</strong> updated member permissions.
+                                    <span class="activity-time">Today · 09:15 AM</span>
+                                </div>
+                            </div>
+
+                            <div class="team-activity">
+                                <div class="activity-avatar green">SR</div>
+                                <div class="activity-description">
+                                    <strong>Sophia Reed</strong> completed a team task.
+                                    <span class="activity-time">Yesterday · 04:30 PM</span>
+                                </div>
+                            </div>
+
+                            <div class="team-activity">
+                                <div class="activity-avatar orange">KL</div>
+                                <div class="activity-description">
+                                    <strong>Kevin Lee</strong> updated project assignments.
+                                    <span class="activity-time">Yesterday · 11:42 AM</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </article>
+
+                </section>
+
+                <!-- TEAM DIRECTORY -->
+                <section class="team-directory">
+
+                    <div class="directory-header">
+                        <div>
+                            <h2>Team Members</h2>
+                            <p>View and manage everyone in your workspace.</p>
+                        </div>
+
+                        <div class="directory-tools">
+                            <label class="team-search">
+                                <span>⌕</span>
+                                <input type="search" id="memberSearch" placeholder="Search members...">
+                            </label>
+
+                            <select class="team-filter" id="departmentFilter" aria-label="Filter department">
+                                <option value="all">All Departments</option>
+                                <option value="Design">Design</option>
+                                <option value="Development">Development</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Management">Management</option>
+                            </select>
+
+                            <select class="team-filter" id="statusFilter" aria-label="Filter status">
+                                <option value="all">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                                <option value="pending">Pending</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="team-table-wrapper">
+                        <table class="team-table">
+                            <thead>
+                                <tr>
+                                    <th>Member</th>
+                                    <th>Department</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Joined Date</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="teamTableBody">
+
+                                <tr data-name="James Davidson" data-department="Management" data-status="active">
+                                    <td>
+                                        <div class="member-cell">
+                                            <div class="member-avatar avatar-blue">JD</div>
+                                            <div class="member-info">
+                                                <strong>James Davidson</strong>
+                                                <span>james@codexa.demo</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Management</td>
+                                    <td><span class="member-role">Administrator</span></td>
+                                    <td><span class="member-status active">Active</span></td>
+                                    <td>Jan 12, 2025</td>
+                                    <td><button class="member-menu" aria-label="Member options">···</button></td>
+                                </tr>
+
+                                <tr data-name="Alex Morgan" data-department="Design" data-status="active">
+                                    <td>
+                                        <div class="member-cell">
+                                            <div class="member-avatar avatar-purple">AM</div>
+                                            <div class="member-info">
+                                                <strong>Alex Morgan</strong>
+                                                <span>alex@codexa.demo</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Design</td>
+                                    <td><span class="member-role">Designer</span></td>
+                                    <td><span class="member-status active">Active</span></td>
+                                    <td>Mar 08, 2025</td>
+                                    <td><button class="member-menu" aria-label="Member options">···</button></td>
+                                </tr>
+
+                                <tr data-name="Kevin Lee" data-department="Development" data-status="active">
+                                    <td>
+                                        <div class="member-cell">
+                                            <div class="member-avatar avatar-orange">KL</div>
+                                            <div class="member-info">
+                                                <strong>Kevin Lee</strong>
+                                                <span>kevin@codexa.demo</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Development</td>
+                                    <td><span class="member-role">Developer</span></td>
+                                    <td><span class="member-status active">Active</span></td>
+                                    <td>Apr 17, 2025</td>
+                                    <td><button class="member-menu" aria-label="Member options">···</button></td>
+                                </tr>
+
+                                <tr data-name="Sophia Reed" data-department="Marketing" data-status="active">
+                                    <td>
+                                        <div class="member-cell">
+                                            <div class="member-avatar avatar-green">SR</div>
+                                            <div class="member-info">
+                                                <strong>Sophia Reed</strong>
+                                                <span>sophia@codexa.demo</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Marketing</td>
+                                    <td><span class="member-role">Marketing Lead</span></td>
+                                    <td><span class="member-status active">Active</span></td>
+                                    <td>May 22, 2025</td>
+                                    <td><button class="member-menu" aria-label="Member options">···</button></td>
+                                </tr>
+
+                                <tr data-name="Olivia Carter" data-department="Design" data-status="active">
+                                    <td>
+                                        <div class="member-cell">
+                                            <div class="member-avatar avatar-pink">OC</div>
+                                            <div class="member-info">
+                                                <strong>Olivia Carter</strong>
+                                                <span>olivia@codexa.demo</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Design</td>
+                                    <td><span class="member-role">UI/UX Designer</span></td>
+                                    <td><span class="member-status active">Active</span></td>
+                                    <td>Jun 10, 2025</td>
+                                    <td><button class="member-menu" aria-label="Member options">···</button></td>
+                                </tr>
+
+                                <tr data-name="Daniel Brooks" data-department="Development" data-status="active">
+                                    <td>
+                                        <div class="member-cell">
+                                            <div class="member-avatar avatar-cyan">DB</div>
+                                            <div class="member-info">
+                                                <strong>Daniel Brooks</strong>
+                                                <span>daniel@codexa.demo</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Development</td>
+                                    <td><span class="member-role">Frontend Developer</span></td>
+                                    <td><span class="member-status active">Active</span></td>
+                                    <td>Aug 02, 2025</td>
+                                    <td><button class="member-menu" aria-label="Member options">···</button></td>
+                                </tr>
+
+                                <tr data-name="Emily Watson" data-department="Marketing" data-status="inactive">
+                                    <td>
+                                        <div class="member-cell">
+                                            <div class="member-avatar avatar-orange">EW</div>
+                                            <div class="member-info">
+                                                <strong>Emily Watson</strong>
+                                                <span>emily@codexa.demo</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Marketing</td>
+                                    <td><span class="member-role">Content Specialist</span></td>
+                                    <td><span class="member-status inactive">Inactive</span></td>
+                                    <td>Sep 14, 2025</td>
+                                    <td><button class="member-menu" aria-label="Member options">···</button></td>
+                                </tr>
+
+                                <tr data-name="Michael Scott" data-department="Development" data-status="pending">
+                                    <td>
+                                        <div class="member-cell">
+                                            <div class="member-avatar avatar-green">MS</div>
+                                            <div class="member-info">
+                                                <strong>Michael Scott</strong>
+                                                <span>michael@codexa.demo</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Development</td>
+                                    <td><span class="member-role">Developer</span></td>
+                                    <td><span class="member-status pending">Pending</span></td>
+                                    <td>Invitation sent</td>
+                                    <td><button class="member-menu" aria-label="Member options">···</button></td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-empty" id="teamEmpty">
+                        No team members found. Try another search or filter.
+                    </div>
+
+                </section>
+
+                <!-- FOOTER -->
+                <footer class="footer">
+                    <span>© 2026 Codexa. All rights reserved.</span>
+                    <div>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Support</a>
+                    </div>
+                </footer>
+
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- INVITATION MODAL -->
+<div class="team-modal-backdrop" id="inviteModal">
+    <div class="team-modal">
+
+        <div class="team-modal-heading">
+            <div>
+                <h2>Invite Team Member</h2>
+                <p>Send an invitation to join your workspace.</p>
+            </div>
+            <button class="team-modal-close" id="closeInvite" aria-label="Close modal">×</button>
+        </div>
+
+        <form class="team-form" id="inviteForm">
+
+            <div class="team-form-group">
+                <label for="inviteName">Full Name</label>
+                <input type="text" id="inviteName" placeholder="Enter full name" required>
+            </div>
+
+            <div class="team-form-group">
+                <label for="inviteEmail">Email Address</label>
+                <input type="email" id="inviteEmail" placeholder="name@example.com" required>
+            </div>
+
+            <div class="team-form-group">
+                <label for="inviteDepartment">Department</label>
+                <select id="inviteDepartment" required>
+                    <option value="">Select department</option>
+                    <option value="Design">Design</option>
+                    <option value="Development">Development</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Management">Management</option>
+                </select>
+            </div>
+
+            <div class="team-form-group">
+                <label for="inviteRole">Role</label>
+                <select id="inviteRole" required>
+                    <option value="">Select role</option>
+                    <option value="Administrator">Administrator</option>
+                    <option value="Designer">Designer</option>
+                    <option value="Developer">Developer</option>
+                    <option value="Marketing Lead">Marketing Lead</option>
+                    <option value="Member">Member</option>
+                </select>
+            </div>
+
+            <div class="team-form-actions">
+                <button type="button" class="button button-secondary" id="cancelInvite">
+                    Cancel
+                </button>
+                <button type="submit" class="button button-primary">
+                    Send Invitation
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="team-toast" id="teamToast">
+    <span class="team-toast-icon">✓</span>
+    <span id="teamToastMessage">Action completed.</span>
+</div>
+
+<script src="assets/js/app.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const tableBody = document.getElementById("teamTableBody");
+    const memberSearch = document.getElementById("memberSearch");
+    const departmentFilter = document.getElementById("departmentFilter");
+    const statusFilter = document.getElementById("statusFilter");
+    const teamEmpty = document.getElementById("teamEmpty");
+
+    const inviteModal = document.getElementById("inviteModal");
+    const inviteForm = document.getElementById("inviteForm");
+
+    const toast = document.getElementById("teamToast");
+    const toastMessage = document.getElementById("teamToastMessage");
+
+    let toastTimeout;
+
+    function showTeamToast(message) {
+        toastMessage.textContent = message;
+        toast.classList.add("show");
+
+        clearTimeout(toastTimeout);
+
+        toastTimeout = setTimeout(() => {
+            toast.classList.remove("show");
+        }, 3000);
+    }
+
+    function getMembers() {
+        return Array.from(tableBody.querySelectorAll("tr"));
+    }
+
+    // Update statistics
+    function updateTeamStats() {
+        const members = getMembers();
+
+        const total = members.length;
+        const active = members.filter(row => row.dataset.status === "active").length;
+        const pending = members.filter(row => row.dataset.status === "pending").length;
+
+        const departments = new Set(
+            members.map(row => row.dataset.department)
+        );
+
+        document.getElementById("totalMembers").textContent = total;
+        document.getElementById("activeMembers").textContent = active;
+        document.getElementById("pendingMembers").textContent = pending;
+        document.getElementById("departmentCount").textContent = departments.size;
+    }
+
+    // Search and filters
+    function filterMembers() {
+        const keyword = memberSearch.value.toLowerCase().trim();
+        const selectedDepartment = departmentFilter.value;
+        const selectedStatus = statusFilter.value;
+
+        let visibleCount = 0;
+
+        getMembers().forEach(row => {
+            const matchesSearch = row.textContent.toLowerCase().includes(keyword);
+
+            const matchesDepartment =
+                selectedDepartment === "all" ||
+                row.dataset.department === selectedDepartment;
+
+            const matchesStatus =
+                selectedStatus === "all" ||
+                row.dataset.status === selectedStatus;
+
+            const visible =
+                matchesSearch &&
+                matchesDepartment &&
+                matchesStatus;
+
+            row.style.display = visible ? "" : "none";
+
+            if (visible) visibleCount++;
+        });
+
+        teamEmpty.classList.toggle("show", visibleCount === 0);
+    }
+
+    memberSearch.addEventListener("input", filterMembers);
+    departmentFilter.addEventListener("change", filterMembers);
+    statusFilter.addEventListener("change", filterMembers);
+
+    // Invitation modal
+    function openInviteModal() {
+        inviteModal.classList.add("open");
+    }
+
+    function closeInviteModal() {
+        inviteModal.classList.remove("open");
+    }
+
+    document.getElementById("inviteButton").addEventListener("click", openInviteModal);
+    document.getElementById("closeInvite").addEventListener("click", closeInviteModal);
+    document.getElementById("cancelInvite").addEventListener("click", closeInviteModal);
+
+    inviteModal.addEventListener("click", event => {
+        if (event.target === inviteModal) {
+            closeInviteModal();
+        }
+    });
+
+    // Create invitation
+    inviteForm.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const name = document.getElementById("inviteName").value.trim();
+        const email = document.getElementById("inviteEmail").value.trim();
+        const department = document.getElementById("inviteDepartment").value;
+        const role = document.getElementById("inviteRole").value;
+
+        if (!name || !email || !department || !role) return;
+
+        const initials = name
+            .split(/\s+/)
+            .slice(0, 2)
+            .map(part => part.charAt(0).toUpperCase())
+            .join("");
+
+        const row = document.createElement("tr");
+
+        row.dataset.name = name;
+        row.dataset.department = department;
+        row.dataset.status = "pending";
+
+        row.innerHTML = `
+            <td>
+                <div class="member-cell">
+                    <div class="member-avatar avatar-purple"></div>
+                    <div class="member-info">
+                        <strong></strong>
+                        <span></span>
+                    </div>
+                </div>
+            </td>
+            <td></td>
+            <td><span class="member-role"></span></td>
+            <td><span class="member-status pending">Pending</span></td>
+            <td>Invitation sent</td>
+            <td><button class="member-menu" aria-label="Member options">···</button></td>
+        `;
+
+        row.querySelector(".member-avatar").textContent = initials;
+        row.querySelector(".member-info strong").textContent = name;
+        row.querySelector(".member-info span").textContent = email;
+        row.children[1].textContent = department;
+        row.querySelector(".member-role").textContent = role;
+
+        tableBody.prepend(row);
+
+        inviteForm.reset();
+        closeInviteModal();
+
+        updateTeamStats();
+        filterMembers();
+
+        showTeamToast("Invitation added to the team list.");
+    });
+
+    // Export members to CSV
+    document.getElementById("exportTeam").addEventListener("click", () => {
+        const rows = getMembers();
+
+        const data = [
+            ["Name", "Email", "Department", "Role", "Status", "Joined Date"]
+        ];
+
+        rows.forEach(row => {
+            const cells = row.querySelectorAll("td");
+
+            data.push([
+                row.dataset.name,
+                cells[0].querySelector(".member-info span").textContent,
+                row.dataset.department,
+                cells[2].textContent.trim(),
+                row.dataset.status,
+                cells[4].textContent.trim()
+            ]);
+        });
+
+        const csv = data.map(row =>
+            row.map(value =>
+                `"${String(value).replace(/"/g, '""')}"`
+            ).join(",")
+        ).join("\n");
+
+        const blob = new Blob([csv], {
+            type: "text/csv;charset=utf-8;"
+        });
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "codexa-team-members.csv";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(url);
+
+        showTeamToast("Team members exported successfully.");
+    });
+
+    // Member action menu
+    tableBody.addEventListener("click", event => {
+        const menu = event.target.closest(".member-menu");
+
+        if (!menu) return;
+
+        const row = menu.closest("tr");
+        const memberName = row.dataset.name;
+
+        showTeamToast(`Member options for ${memberName} are coming soon.`);
+    });
+
+    // Other demo actions
+    document.getElementById("viewDepartments").addEventListener("click", () => {
+        showTeamToast("Department management is coming soon.");
+    });
+
+    document.getElementById("viewActivity").addEventListener("click", () => {
+        showTeamToast("Full team activity is coming soon.");
+    });
+
+    updateTeamStats();
+    filterMembers();
+
+});
+</script>
+
+</body>
+</html>

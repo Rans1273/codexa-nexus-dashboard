@@ -92,7 +92,7 @@ a {
     align-items: center;
     gap: 10px;
     padding: 12px;
-    margin-top: 32px;
+    margin-top: 20px;
     background: #191c26;
     border: 1px solid #282c39;
     border-radius: 10px;
@@ -136,7 +136,8 @@ a {
 }
 
 .nav-section {
-    margin-top: 31px;
+    margin-top: 15px;
+    margin-bottom: 15px;
 }
 
 .nav-label {
@@ -152,11 +153,11 @@ a {
 .nav-menu {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
 }
 
 .nav-item {
-    height: 39px;
+    height: 30px;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -204,11 +205,11 @@ a {
 }
 
 .upgrade-card {
-    padding: 15px;
+    padding: 10px;
     background: linear-gradient(145deg, #24203a, #171824);
     border: 1px solid #38304f;
     border-radius: 11px;
-    margin-bottom: 18px;
+    margin-bottom: 10px;
 }
 
 .upgrade-icon {

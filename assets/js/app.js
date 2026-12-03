@@ -42,26 +42,44 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Sidebar Navigation
+    
+    // Sidebar Navigation
     const navItems = document.querySelectorAll(".nav-item");
 
+    // Detect current page
+    const currentPage = window.location.pathname.split("/").pop() || "index.html";
+
     navItems.forEach((item) => {
+        const href = item.getAttribute("href");
+
+        // Set active navigation based on current page
+        if (href && href !== "#") {
+            const linkPage = href.split("/").pop();
+
+            item.classList.toggle("active", linkPage === currentPage);
+        }
+
         item.addEventListener("click", (event) => {
-            event.preventDefault();
+            // Prevent navigation only for unavailable pages
+            if (!href || href === "#") {
+                event.preventDefault();
 
-            navItems.forEach((nav) => nav.classList.remove("active"));
-            item.classList.add("active");
+                const pageName = item.querySelector("span:nth-child(2)")?.textContent.trim();
 
-            const pageName = item.querySelector("span:nth-child(2)")?.textContent.trim();
+                if (pageName) {
+                    showToast(`${pageName} page is coming soon.`);
+                }
 
-            if (pageName) {
-                showToast(`${pageName} section selected.`);
+                return;
             }
 
+            // Allow normal HTML navigation
             if (window.innerWidth <= 850) {
                 sidebar?.classList.remove("open");
             }
         });
     });
+
 
     // Mobile Sidebar Toggle
     menuToggle?.addEventListener("click", () => {

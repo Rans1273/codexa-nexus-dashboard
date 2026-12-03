@@ -1,0 +1,897 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d12">
+
+    <title>Settings | Codexa Nexus Dashboard</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/settings.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =====================================
+           SETTINGS PAGE
+        ===================================== */
+
+        
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">C</div>
+            <span>codexa<span class="brand-light">.</span></span>
+        </div>
+
+        <div class="workspace">
+            <div class="workspace-avatar">N</div>
+            <div class="workspace-info">
+                <strong>Nexus Workspace</strong>
+                <span>Personal Workspace</span>
+            </div>
+            <span class="workspace-arrow">⌄</span>
+        </div>
+
+        <div class="nav-section">
+            <span class="nav-label">WORKSPACE</span>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon">◫</span>
+                    <span>Overview</span>
+                </a>
+
+                <a href="analytics.html" class="nav-item">
+                    <span class="nav-icon">▥</span>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="projects.html" class="nav-item">
+                    <span class="nav-icon">▦</span>
+                    <span>Projects</span>
+                    <span class="nav-count">8</span>
+                </a>
+
+                <a href="team.html" class="nav-item">
+                    <span class="nav-icon">♙</span>
+                    <span>Team</span>
+                </a>
+
+                <a href="customers.html" class="nav-item">
+                    <span class="nav-icon">♧</span>
+                    <span>Customers</span>
+                </a>
+
+                <a href="invoices.html" class="nav-item">
+                    <span class="nav-icon">▤</span>
+                    <span>Invoices</span>
+                </a>
+
+                <a href="messages.html" class="nav-item">
+                    <span class="nav-icon">✉</span>
+                    <span>Messages</span>
+                    <span class="notification-dot"></span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="nav-section">
+            <span class="nav-label">PREFERENCES</span>
+
+            <nav class="nav-menu">
+                <a href="settings.html" class="nav-item active">
+                    <span class="nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+                <a href="help.html" class="nav-item">
+                    <span class="nav-icon">?</span>
+                    <span>Help Center</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="upgrade-card">
+                <div class="upgrade-icon">✦</div>
+                <strong>Upgrade your plan</strong>
+                <p>Unlock more features and take your workspace further.</p>
+                <button class="upgrade-button" id="upgradeButton">
+                    Explore Plans <span>→</span>
+                </button>
+            </div>
+
+            <div class="profile">
+                <div class="profile-avatar">JD</div>
+                <div class="profile-info">
+                    <strong>James Davidson</strong>
+                    <span>Administrator</span>
+                </div>
+                <button class="profile-menu" aria-label="Profile menu">···</button>
+            </div>
+
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+                <div class="breadcrumb">
+                    Workspace <span>/</span> <strong>Settings</strong>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+
+                <label class="search-box">
+                    <span>⌕</span>
+                    <input type="search" id="globalSearch" placeholder="Search anything...">
+                    <kbd>⌘ K</kbd>
+                </label>
+
+                <button class="icon-button" id="notificationButton" aria-label="Notifications">♧<i></i></button>
+                <button class="icon-button" id="helpButton" aria-label="Help">?</button>
+
+                <div class="topbar-avatar">JD</div>
+
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+
+            <div class="settings-content">
+
+                <!-- PAGE HEADING -->
+                <section class="settings-heading">
+
+                    <div>
+                        <div class="eyebrow">WORKSPACE / PREFERENCES</div>
+                        <h1>Settings</h1>
+                        <p>Manage your account, workspace preferences, and application settings.</p>
+                    </div>
+
+                </section>
+
+                <div class="settings-layout">
+
+                    <!-- SETTINGS NAVIGATION -->
+                    <nav class="settings-nav" aria-label="Settings navigation">
+
+                        <span class="settings-nav-label">GENERAL</span>
+
+                        <button class="active" data-settings-target="profile">
+                            <span class="settings-nav-icon">♙</span>
+                            Profile
+                        </button>
+
+                        <button data-settings-target="workspace">
+                            <span class="settings-nav-icon">▦</span>
+                            Workspace
+                        </button>
+
+                        <button data-settings-target="appearance">
+                            <span class="settings-nav-icon">◐</span>
+                            Appearance
+                        </button>
+
+                        <span class="settings-nav-label">PREFERENCES</span>
+
+                        <button data-settings-target="notifications">
+                            <span class="settings-nav-icon">♧</span>
+                            Notifications
+                        </button>
+
+                        <button data-settings-target="security">
+                            <span class="settings-nav-icon">▣</span>
+                            Security
+                        </button>
+
+                    </nav>
+
+                    <!-- SETTINGS MAIN -->
+                    <div class="settings-main">
+
+                        <!-- PROFILE SETTINGS -->
+                        <section class="settings-section active" id="settings-profile">
+
+                            <div class="settings-section-header">
+                                <h2>Profile Information</h2>
+                                <p>Update your personal information and the details associated with your account.</p>
+                            </div>
+
+                            <div class="settings-section-body">
+
+                                <div class="settings-profile">
+                                    <div class="settings-profile-avatar">JD</div>
+
+                                    <div class="settings-profile-info">
+                                        <strong>James Davidson</strong>
+                                        <span>Administrator · Personal Workspace</span>
+                                    </div>
+                                </div>
+
+                                <form class="settings-form" id="profileForm">
+
+                                    <div class="settings-form-grid">
+
+                                        <div class="settings-form-group">
+                                            <label for="firstName">First Name</label>
+                                            <input type="text" id="firstName" value="James" required>
+                                        </div>
+
+                                        <div class="settings-form-group">
+                                            <label for="lastName">Last Name</label>
+                                            <input type="text" id="lastName" value="Davidson" required>
+                                        </div>
+
+                                        <div class="settings-form-group full">
+                                            <label for="profileEmail">Email Address</label>
+                                            <input type="email" id="profileEmail" value="james.davidson@example.com" required>
+                                        </div>
+
+                                        <div class="settings-form-group full">
+                                            <label for="profileRole">Job Title</label>
+                                            <input type="text" id="profileRole" value="Administrator">
+                                        </div>
+
+                                        <div class="settings-form-group full">
+                                            <label for="profileBio">About</label>
+                                            <textarea id="profileBio" placeholder="Write a short description about yourself...">Managing projects and collaborating with the Nexus Workspace team.</textarea>
+                                            <span class="settings-hint">A short introduction to help your team know more about you.</span>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="settings-actions">
+                                        <button type="reset" class="button button-secondary">Cancel</button>
+                                        <button type="submit" class="button button-primary">Save Changes</button>
+                                    </div>
+
+                                </form>
+
+                            </div>
+                        </section>
+
+                        <!-- WORKSPACE SETTINGS -->
+                        <section class="settings-section" id="settings-workspace">
+
+                            <div class="settings-section-header">
+                                <h2>Workspace Settings</h2>
+                                <p>Manage your workspace identity and regional preferences.</p>
+                            </div>
+
+                            <div class="settings-section-body">
+
+                                <form class="settings-form" id="workspaceForm">
+
+                                    <div class="settings-form-grid">
+
+                                        <div class="settings-form-group full">
+                                            <label for="workspaceName">Workspace Name</label>
+                                            <input type="text" id="workspaceName" value="Nexus Workspace" required>
+                                        </div>
+
+                                        <div class="settings-form-group full">
+                                            <label for="workspaceDescription">Workspace Description</label>
+                                            <textarea id="workspaceDescription">A central place to manage projects, teams, and business activities.</textarea>
+                                        </div>
+
+                                        <div class="settings-form-group">
+                                            <label for="workspaceTimezone">Timezone</label>
+                                            <select id="workspaceTimezone">
+                                                <option value="Asia/Jakarta">Asia/Jakarta (UTC+7)</option>
+                                                <option value="Asia/Makassar">Asia/Makassar (UTC+8)</option>
+                                                <option value="Asia/Jayapura">Asia/Jayapura (UTC+9)</option>
+                                                <option value="Asia/Singapore">Asia/Singapore (UTC+8)</option>
+                                                <option value="UTC">UTC</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="settings-form-group">
+                                            <label for="workspaceLanguage">Language</label>
+                                            <select id="workspaceLanguage">
+                                                <option value="en">English</option>
+                                                <option value="id">Bahasa Indonesia</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="settings-form-group full">
+                                            <label for="workspaceDate">Date Format</label>
+                                            <select id="workspaceDate">
+                                                <option value="MMM DD, YYYY">Dec 03, 2026</option>
+                                                <option value="DD/MM/YYYY">03/12/2026</option>
+                                                <option value="YYYY-MM-DD">2026-12-03</option>
+                                            </select>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="settings-actions">
+                                        <button type="reset" class="button button-secondary">Cancel</button>
+                                        <button type="submit" class="button button-primary">Save Changes</button>
+                                    </div>
+
+                                </form>
+
+                            </div>
+                        </section>
+
+                        <!-- APPEARANCE SETTINGS -->
+                        <section class="settings-section" id="settings-appearance">
+
+                            <div class="settings-section-header">
+                                <h2>Appearance</h2>
+                                <p>Customize the visual appearance of your dashboard.</p>
+                            </div>
+
+                            <div class="settings-section-body">
+
+                                <div class="settings-option">
+                                    <div class="settings-option-info">
+                                        <strong>Interface Theme</strong>
+                                        <p>Choose the visual theme for your workspace.</p>
+                                    </div>
+                                </div>
+
+                                <div class="theme-options">
+
+                                    <button class="theme-option active" data-theme="dark">
+                                        <div class="theme-preview">
+                                            <div class="theme-preview-sidebar"></div>
+                                            <div class="theme-preview-content">
+                                                <span></span>
+                                                <span></span>
+                                                <span></span>
+                                            </div>
+                                        </div>
+                                        <strong>Dark Mode</strong>
+                                        <small>Dark interface</small>
+                                    </button>
+
+                                    <button class="theme-option" data-theme="light">
+                                        <div class="theme-preview light">
+                                            <div class="theme-preview-sidebar"></div>
+                                            <div class="theme-preview-content">
+                                                <span></span>
+                                                <span></span>
+                                                <span></span>
+                                            </div>
+                                        </div>
+                                        <strong>Light Mode</strong>
+                                        <small>Light interface preview</small>
+                                    </button>
+
+                                </div>
+
+                                <p class="settings-hint" style="margin-top:12px;">
+                                    The dashboard currently uses its original dark stylesheet. Light Mode is shown as a selectable preference preview and does not replace the global theme stylesheet.
+                                </p>
+
+                                <div class="settings-option" style="margin-top:18px;">
+                                    <div class="settings-option-info">
+                                        <strong>Compact Interface</strong>
+                                        <p>Use a more compact spacing for dashboard content.</p>
+                                    </div>
+
+                                    <label class="settings-toggle">
+                                        <input type="checkbox" id="compactMode">
+                                        <span></span>
+                                    </label>
+                                </div>
+
+                                <div class="settings-option">
+                                    <div class="settings-option-info">
+                                        <strong>Reduce Animations</strong>
+                                        <p>Reduce interface transitions and visual motion.</p>
+                                    </div>
+
+                                    <label class="settings-toggle">
+                                        <input type="checkbox" id="reduceAnimations">
+                                        <span></span>
+                                    </label>
+                                </div>
+
+                                <div class="settings-actions">
+                                    <button class="button button-primary" id="saveAppearance">Save Preferences</button>
+                                </div>
+
+                            </div>
+                        </section>
+
+                        <!-- NOTIFICATION SETTINGS -->
+                        <section class="settings-section" id="settings-notifications">
+
+                            <div class="settings-section-header">
+                                <h2>Notification Preferences</h2>
+                                <p>Choose which activities you want to receive notifications about.</p>
+                            </div>
+
+                            <div class="settings-section-body">
+
+                                <div class="settings-option">
+                                    <div class="settings-option-info">
+                                        <strong>Email Notifications</strong>
+                                        <p>Receive important updates and activity summaries through email.</p>
+                                    </div>
+
+                                    <label class="settings-toggle">
+                                        <input type="checkbox" id="emailNotifications" checked>
+                                        <span></span>
+                                    </label>
+                                </div>
+
+                                <div class="settings-option">
+                                    <div class="settings-option-info">
+                                        <strong>Project Updates</strong>
+                                        <p>Get notified when projects are created, updated, or completed.</p>
+                                    </div>
+
+                                    <label class="settings-toggle">
+                                        <input type="checkbox" id="projectNotifications" checked>
+                                        <span></span>
+                                    </label>
+                                </div>
+
+                                <div class="settings-option">
+                                    <div class="settings-option-info">
+                                        <strong>Team Activity</strong>
+                                        <p>Receive updates about team members and collaboration activities.</p>
+                                    </div>
+
+                                    <label class="settings-toggle">
+                                        <input type="checkbox" id="teamNotifications" checked>
+                                        <span></span>
+                                    </label>
+                                </div>
+
+                                <div class="settings-option">
+                                    <div class="settings-option-info">
+                                        <strong>Customer Activity</strong>
+                                        <p>Get updates when customer information or status changes.</p>
+                                    </div>
+
+                                    <label class="settings-toggle">
+                                        <input type="checkbox" id="customerNotifications">
+                                        <span></span>
+                                    </label>
+                                </div>
+
+                                <div class="settings-option">
+                                    <div class="settings-option-info">
+                                        <strong>Product Announcements</strong>
+                                        <p>Receive news about new features and product improvements.</p>
+                                    </div>
+
+                                    <label class="settings-toggle">
+                                        <input type="checkbox" id="productNotifications">
+                                        <span></span>
+                                    </label>
+                                </div>
+
+                                <div class="settings-actions">
+                                    <button class="button button-primary" id="saveNotifications">Save Preferences</button>
+                                </div>
+
+                            </div>
+                        </section>
+
+                        <!-- SECURITY SETTINGS -->
+                        <section class="settings-section" id="settings-security">
+
+                            <div class="settings-section-header">
+                                <h2>Security</h2>
+                                <p>Review your account security preferences and manage access-related settings.</p>
+                            </div>
+
+                            <div class="settings-section-body">
+
+                                <div class="security-card">
+                                    <div>
+                                        <strong>Password</strong>
+                                        <p>Manage the password associated with your account.</p>
+                                    </div>
+
+                                    <button class="button button-secondary" id="changePassword">Change Password</button>
+                                </div>
+
+                                <div class="settings-option" style="margin-top:18px;">
+                                    <div class="settings-option-info">
+                                        <strong>Two-Factor Authentication</strong>
+                                        <p>Add an additional verification step when signing in.</p>
+                                    </div>
+
+                                    <label class="settings-toggle">
+                                        <input type="checkbox" id="twoFactor">
+                                        <span></span>
+                                    </label>
+                                </div>
+
+                                <div class="settings-option">
+                                    <div class="settings-option-info">
+                                        <strong>Login Alerts</strong>
+                                        <p>Receive alerts when a new login is detected.</p>
+                                    </div>
+
+                                    <label class="settings-toggle">
+                                        <input type="checkbox" id="loginAlerts" checked>
+                                        <span></span>
+                                    </label>
+                                </div>
+
+                                <div class="settings-danger" style="margin-top:22px;">
+                                    <strong>Danger Zone</strong>
+                                    <p>Account deletion is a permanent action. This demo interface does not connect to an account service or delete real account data.</p>
+                                    <button id="deleteAccount">Delete Account</button>
+                                </div>
+
+                                <div class="settings-actions">
+                                    <button class="button button-primary" id="saveSecurity">Save Security Settings</button>
+                                </div>
+
+                            </div>
+                        </section>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<!-- TOAST -->
+<div class="settings-toast" id="settingsToast">
+    <span>✓</span>
+    <span id="settingsToastMessage">Settings saved successfully.</span>
+</div>
+
+<script src="assets/js/app.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // =====================================
+    // SETTINGS NAVIGATION
+    // =====================================
+
+    const settingsNavButtons = document.querySelectorAll("[data-settings-target]");
+    const settingsSections = document.querySelectorAll(".settings-section");
+
+    settingsNavButtons.forEach(button => {
+        button.addEventListener("click", () => {
+
+            const target = button.dataset.settingsTarget;
+
+            settingsNavButtons.forEach(item => {
+                item.classList.remove("active");
+            });
+
+            settingsSections.forEach(section => {
+                section.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            const targetSection = document.getElementById(`settings-${target}`);
+
+            if (targetSection) {
+                targetSection.classList.add("active");
+            }
+        });
+    });
+
+    // =====================================
+    // TOAST MESSAGE
+    // =====================================
+
+    const toast = document.getElementById("settingsToast");
+    const toastMessage = document.getElementById("settingsToastMessage");
+
+    let toastTimeout;
+
+    function showSettingsToast(message) {
+
+        toastMessage.textContent = message;
+        toast.classList.add("show");
+
+        clearTimeout(toastTimeout);
+
+        toastTimeout = setTimeout(() => {
+            toast.classList.remove("show");
+        }, 2800);
+    }
+
+    // =====================================
+    // LOCAL STORAGE HELPERS
+    // =====================================
+
+    function saveSettings(key, data) {
+
+        try {
+            localStorage.setItem(key, JSON.stringify(data));
+            return true;
+        } catch (error) {
+            showSettingsToast("Unable to save settings in this browser.");
+            return false;
+        }
+    }
+
+    function loadSettings(key) {
+
+        try {
+            const stored = localStorage.getItem(key);
+            return stored ? JSON.parse(stored) : null;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    // =====================================
+    // PROFILE SETTINGS
+    // =====================================
+
+    const profileForm = document.getElementById("profileForm");
+
+    const profileFields = [
+        "firstName",
+        "lastName",
+        "profileEmail",
+        "profileRole",
+        "profileBio"
+    ];
+
+    const savedProfile = loadSettings("codexaProfileSettings");
+
+    if (savedProfile) {
+        profileFields.forEach(id => {
+            const field = document.getElementById(id);
+
+            if (field && savedProfile[id] !== undefined) {
+                field.value = savedProfile[id];
+            }
+        });
+    }
+
+    profileForm.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        const profileData = {};
+
+        profileFields.forEach(id => {
+            profileData[id] = document.getElementById(id).value.trim();
+        });
+
+        if (saveSettings("codexaProfileSettings", profileData)) {
+
+            const fullName = `${profileData.firstName} ${profileData.lastName}`.trim();
+
+            document.querySelector(".settings-profile-info strong").textContent = fullName;
+
+            showSettingsToast("Profile information saved successfully.");
+        }
+    });
+
+    // =====================================
+    // WORKSPACE SETTINGS
+    // =====================================
+
+    const workspaceForm = document.getElementById("workspaceForm");
+
+    const workspaceFields = [
+        "workspaceName",
+        "workspaceDescription",
+        "workspaceTimezone",
+        "workspaceLanguage",
+        "workspaceDate"
+    ];
+
+    const savedWorkspace = loadSettings("codexaWorkspaceSettings");
+
+    if (savedWorkspace) {
+        workspaceFields.forEach(id => {
+            const field = document.getElementById(id);
+
+            if (field && savedWorkspace[id] !== undefined) {
+                field.value = savedWorkspace[id];
+            }
+        });
+    }
+
+    workspaceForm.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        const workspaceData = {};
+
+        workspaceFields.forEach(id => {
+            workspaceData[id] = document.getElementById(id).value;
+        });
+
+        if (saveSettings("codexaWorkspaceSettings", workspaceData)) {
+
+            const workspaceTitle = document.querySelector(".workspace-info strong");
+
+            workspaceTitle.textContent = workspaceData.workspaceName;
+
+            showSettingsToast("Workspace settings saved successfully.");
+        }
+    });
+
+    // =====================================
+    // APPEARANCE SETTINGS
+    // =====================================
+
+    const themeButtons = document.querySelectorAll("[data-theme]");
+    let selectedTheme = "dark";
+
+    const savedAppearance = loadSettings("codexaAppearanceSettings");
+
+    if (savedAppearance) {
+
+        selectedTheme = savedAppearance.theme || "dark";
+
+        document.getElementById("compactMode").checked =
+            Boolean(savedAppearance.compactMode);
+
+        document.getElementById("reduceAnimations").checked =
+            Boolean(savedAppearance.reduceAnimations);
+    }
+
+    function updateThemeSelection() {
+
+        themeButtons.forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.dataset.theme === selectedTheme
+            );
+        });
+    }
+
+    themeButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            selectedTheme = button.dataset.theme;
+
+            updateThemeSelection();
+
+            if (selectedTheme === "light") {
+                showSettingsToast("Light theme selected as a preview preference.");
+            } else {
+                showSettingsToast("Dark theme selected.");
+            }
+        });
+    });
+
+    updateThemeSelection();
+
+    document.getElementById("saveAppearance").addEventListener("click", () => {
+
+        const appearanceData = {
+            theme: selectedTheme,
+            compactMode: document.getElementById("compactMode").checked,
+            reduceAnimations: document.getElementById("reduceAnimations").checked
+        };
+
+        if (saveSettings("codexaAppearanceSettings", appearanceData)) {
+            showSettingsToast("Appearance preferences saved successfully.");
+        }
+    });
+
+    // =====================================
+    // NOTIFICATION SETTINGS
+    // =====================================
+
+    const notificationFields = [
+        "emailNotifications",
+        "projectNotifications",
+        "teamNotifications",
+        "customerNotifications",
+        "productNotifications"
+    ];
+
+    const savedNotifications = loadSettings("codexaNotificationSettings");
+
+    if (savedNotifications) {
+        notificationFields.forEach(id => {
+            const field = document.getElementById(id);
+
+            if (field && savedNotifications[id] !== undefined) {
+                field.checked = savedNotifications[id];
+            }
+        });
+    }
+
+    document.getElementById("saveNotifications").addEventListener("click", () => {
+
+        const notificationData = {};
+
+        notificationFields.forEach(id => {
+            notificationData[id] = document.getElementById(id).checked;
+        });
+
+        if (saveSettings("codexaNotificationSettings", notificationData)) {
+            showSettingsToast("Notification preferences saved successfully.");
+        }
+    });
+
+    // =====================================
+    // SECURITY SETTINGS
+    // =====================================
+
+    const securityFields = [
+        "twoFactor",
+        "loginAlerts"
+    ];
+
+    const savedSecurity = loadSettings("codexaSecuritySettings");
+
+    if (savedSecurity) {
+        securityFields.forEach(id => {
+            const field = document.getElementById(id);
+
+            if (field && savedSecurity[id] !== undefined) {
+                field.checked = savedSecurity[id];
+            }
+        });
+    }
+
+    document.getElementById("saveSecurity").addEventListener("click", () => {
+
+        const securityData = {};
+
+        securityFields.forEach(id => {
+            securityData[id] = document.getElementById(id).checked;
+        });
+
+        if (saveSettings("codexaSecuritySettings", securityData)) {
+            showSettingsToast("Security preferences saved successfully.");
+        }
+    });
+
+    // =====================================
+    // DEMO ACTIONS
+    // =====================================
+
+    document.getElementById("changePassword").addEventListener("click", () => {
+        showSettingsToast("Password management is not connected yet.");
+    });
+
+    document.getElementById("deleteAccount").addEventListener("click", () => {
+
+        const confirmed = confirm(
+            "This is a demonstration interface. No account will actually be deleted. Continue?"
+        );
+
+        if (confirmed) {
+            showSettingsToast("Account deletion is not available in this demo.");
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>

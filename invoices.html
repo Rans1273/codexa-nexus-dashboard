@@ -1,0 +1,1065 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d12">
+
+    <title>Invoices | Codexa Nexus Dashboard</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/invoices.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">C</div>
+            <span>codexa<span class="brand-light">.</span></span>
+        </div>
+
+        <div class="workspace">
+            <div class="workspace-avatar">N</div>
+            <div class="workspace-info">
+                <strong>Nexus Workspace</strong>
+                <span>Personal Workspace</span>
+            </div>
+            <span class="workspace-arrow">⌄</span>
+        </div>
+
+        <div class="nav-section">
+            <span class="nav-label">WORKSPACE</span>
+
+            <nav class="nav-menu">
+
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon">◫</span>
+                    <span>Overview</span>
+                </a>
+
+                <a href="analytics.html" class="nav-item">
+                    <span class="nav-icon">▥</span>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="projects.html" class="nav-item">
+                    <span class="nav-icon">▦</span>
+                    <span>Projects</span>
+                    <span class="nav-count">8</span>
+                </a>
+
+                <a href="team.html" class="nav-item">
+                    <span class="nav-icon">♙</span>
+                    <span>Team</span>
+                </a>
+
+                <a href="customers.html" class="nav-item">
+                    <span class="nav-icon">♧</span>
+                    <span>Customers</span>
+                </a>
+
+                <a href="invoices.html" class="nav-item active">
+                    <span class="nav-icon">▤</span>
+                    <span>Invoices</span>
+                </a>
+
+                <a href="messages.html" class="nav-item">
+                    <span class="nav-icon">✉</span>
+                    <span>Messages</span>
+                    <span class="notification-dot"></span>
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="nav-section">
+            <span class="nav-label">PREFERENCES</span>
+
+            <nav class="nav-menu">
+                <a href="settings.html" class="nav-item">
+                    <span class="nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+                <a href="help.html" class="nav-item">
+                    <span class="nav-icon">?</span>
+                    <span>Help Center</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="upgrade-card">
+                <div class="upgrade-icon">✦</div>
+                <strong>Upgrade your plan</strong>
+                <p>Unlock more features and take your workspace further.</p>
+                <button class="upgrade-button" id="upgradeButton">
+                    Explore Plans <span>→</span>
+                </button>
+            </div>
+
+            <div class="profile">
+                <div class="profile-avatar">JD</div>
+                <div class="profile-info">
+                    <strong>James Davidson</strong>
+                    <span>Administrator</span>
+                </div>
+                <button class="profile-menu" aria-label="Profile menu">···</button>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+                <div class="breadcrumb">
+                    Workspace <span>/</span> <strong>Invoices</strong>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+
+                <label class="search-box">
+                    <span>⌕</span>
+                    <input type="search" id="globalSearch" placeholder="Search anything...">
+                    <kbd>⌘ K</kbd>
+                </label>
+
+                <button class="icon-button" id="notificationButton" aria-label="Notifications">♧<i></i></button>
+                <button class="icon-button" id="helpButton" aria-label="Help">?</button>
+
+                <div class="topbar-avatar">JD</div>
+
+            </div>
+
+        </header>
+
+        <div class="content-wrapper">
+
+            <div class="invoices-content">
+
+                <!-- PAGE HEADING -->
+                <section class="invoices-heading">
+
+                    <div>
+                        <div class="eyebrow">WORKSPACE / BILLING MANAGEMENT</div>
+                        <h1>Invoices</h1>
+                        <p>Create, manage, and track your invoices and payment activities.</p>
+                    </div>
+
+                    <div class="invoice-actions">
+
+                        <button class="button button-secondary" id="exportInvoices">
+                            ↓ <span>Export</span>
+                        </button>
+
+                        <button class="button button-primary" id="createInvoice">
+                            ＋ <span>Create Invoice</span>
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <!-- STATISTICS -->
+                <section class="invoice-stats">
+
+                    <article class="invoice-stat">
+                        <div class="invoice-stat-top">
+                            <span class="invoice-stat-label">Total Revenue</span>
+                            <span class="invoice-stat-icon invoice-purple">$</span>
+                        </div>
+
+                        <strong class="invoice-stat-value" id="totalRevenue">$38,450</strong>
+
+                        <div class="invoice-stat-footer">
+                            <span class="trend positive">+12.8%</span>
+                            <span>Compared to last month</span>
+                        </div>
+                    </article>
+
+                    <article class="invoice-stat">
+                        <div class="invoice-stat-top">
+                            <span class="invoice-stat-label">Paid Invoices</span>
+                            <span class="invoice-stat-icon invoice-green">✓</span>
+                        </div>
+
+                        <strong class="invoice-stat-value" id="paidInvoices">5</strong>
+
+                        <div class="invoice-stat-footer">
+                            <span>Successfully paid</span>
+                        </div>
+                    </article>
+
+                    <article class="invoice-stat">
+                        <div class="invoice-stat-top">
+                            <span class="invoice-stat-label">Pending Invoices</span>
+                            <span class="invoice-stat-icon invoice-blue">◷</span>
+                        </div>
+
+                        <strong class="invoice-stat-value" id="pendingInvoices">2</strong>
+
+                        <div class="invoice-stat-footer">
+                            <span>Awaiting payment</span>
+                        </div>
+                    </article>
+
+                    <article class="invoice-stat">
+                        <div class="invoice-stat-top">
+                            <span class="invoice-stat-label">Overdue Invoices</span>
+                            <span class="invoice-stat-icon invoice-orange">!</span>
+                        </div>
+
+                        <strong class="invoice-stat-value" id="overdueInvoices">1</strong>
+
+                        <div class="invoice-stat-footer">
+                            <span>Require follow-up</span>
+                        </div>
+                    </article>
+
+                </section>
+
+                <!-- REVENUE OVERVIEW -->
+                <section class="invoice-overview">
+
+                    <article class="invoice-overview-card">
+
+                        <div class="invoice-overview-header">
+                            <div>
+                                <h2>Revenue Overview</h2>
+                                <p>Monthly revenue from paid invoices.</p>
+                            </div>
+
+                            <select class="invoice-period" id="revenuePeriod">
+                                <option value="monthly">Last 6 months</option>
+                                <option value="yearly">Year overview</option>
+                            </select>
+                        </div>
+
+                        <div class="revenue-summary">
+                            <strong id="revenueSummary">$38,450</strong>
+                            <span>+12.8%</span>
+                        </div>
+
+                        <div class="invoice-chart">
+                            <svg viewBox="0 0 600 170" preserveAspectRatio="none">
+
+                                <defs>
+                                    <linearGradient id="invoiceGradient" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#9b85ff" stop-opacity=".28"/>
+                                        <stop offset="100%" stop-color="#9b85ff" stop-opacity="0"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <line x1="40" y1="20" x2="590" y2="20" class="chart-grid-line"/>
+                                <line x1="40" y1="65" x2="590" y2="65" class="chart-grid-line"/>
+                                <line x1="40" y1="110" x2="590" y2="110" class="chart-grid-line"/>
+
+                                <path id="revenueArea" class="chart-area"
+                                    d="M40 105 L150 85 L260 93 L370 48 L480 58 L590 22 L590 130 L40 130 Z"/>
+
+                                <path id="revenueLine" class="chart-line"
+                                    d="M40 105 L150 85 L260 93 L370 48 L480 58 L590 22"/>
+
+                                <circle cx="40" cy="105" r="4" class="chart-point"/>
+                                <circle cx="150" cy="85" r="4" class="chart-point"/>
+                                <circle cx="260" cy="93" r="4" class="chart-point"/>
+                                <circle cx="370" cy="48" r="4" class="chart-point"/>
+                                <circle cx="480" cy="58" r="4" class="chart-point"/>
+                                <circle cx="590" cy="22" r="4" class="chart-point"/>
+
+                                <text x="40" y="157" class="chart-label">Jul</text>
+                                <text x="150" y="157" class="chart-label">Aug</text>
+                                <text x="260" y="157" class="chart-label">Sep</text>
+                                <text x="370" y="157" class="chart-label">Oct</text>
+                                <text x="480" y="157" class="chart-label">Nov</text>
+                                <text x="580" y="157" class="chart-label">Dec</text>
+
+                            </svg>
+                        </div>
+
+                    </article>
+
+                    <article class="invoice-overview-card">
+
+                        <div class="invoice-overview-header">
+                            <div>
+                                <h2>Payment Breakdown</h2>
+                                <p>Invoice payment distribution.</p>
+                            </div>
+                        </div>
+
+                        <div class="payment-breakdown">
+
+                            <div class="payment-item">
+                                <div class="payment-item-header">
+                                    <span>Paid</span>
+                                    <strong id="paidPercentage">62.5%</strong>
+                                </div>
+                                <div class="payment-track">
+                                    <div class="payment-fill paid-fill" id="paidBar" style="width:62.5%"></div>
+                                </div>
+                            </div>
+
+                            <div class="payment-item">
+                                <div class="payment-item-header">
+                                    <span>Pending</span>
+                                    <strong id="pendingPercentage">25%</strong>
+                                </div>
+                                <div class="payment-track">
+                                    <div class="payment-fill pending-fill" id="pendingBar" style="width:25%"></div>
+                                </div>
+                            </div>
+
+                            <div class="payment-item">
+                                <div class="payment-item-header">
+                                    <span>Overdue</span>
+                                    <strong id="overduePercentage">12.5%</strong>
+                                </div>
+                                <div class="payment-track">
+                                    <div class="payment-fill overdue-fill" id="overdueBar" style="width:12.5%"></div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="payment-note">
+                            Payment distribution is calculated from the current invoice records.
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <!-- INVOICE DIRECTORY -->
+                <section class="invoice-panel">
+
+                    <div class="invoice-panel-header">
+
+                        <div class="invoice-panel-title">
+                            <h2>Recent Invoices</h2>
+                            <p>Manage and monitor all your billing transactions.</p>
+                        </div>
+
+                        <div class="invoice-toolbar">
+
+                            <label class="invoice-search">
+                                <span>⌕</span>
+                                <input type="search" id="invoiceSearch" placeholder="Search invoices...">
+                            </label>
+
+                            <select class="invoice-filter" id="invoiceFilter">
+                                <option value="all">All Status</option>
+                                <option value="paid">Paid</option>
+                                <option value="pending">Pending</option>
+                                <option value="overdue">Overdue</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="invoice-table-wrap">
+
+                        <table class="invoice-table">
+
+                            <thead>
+                                <tr>
+                                    <th>INVOICE ID</th>
+                                    <th>CUSTOMER</th>
+                                    <th>ISSUE DATE</th>
+                                    <th>DUE DATE</th>
+                                    <th>AMOUNT</th>
+                                    <th>STATUS</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="invoiceTableBody">
+
+                                <tr data-status="paid" data-id="INV-2026-001" data-customer="Olivia Rhye" data-email="olivia@untitledui.com" data-amount="4500" data-issue="2026-12-01" data-due="2026-12-10">
+                                    <td><span class="invoice-id">INV-2026-001</span></td>
+                                    <td>
+                                        <div class="invoice-client">Olivia Rhye</div>
+                                        <small>olivia@untitledui.com</small>
+                                    </td>
+                                    <td class="invoice-date">Dec 01, 2026</td>
+                                    <td class="invoice-date">Dec 10, 2026</td>
+                                    <td class="invoice-amount">$4,500</td>
+                                    <td><span class="invoice-status invoice-paid">Paid</span></td>
+                                    <td><button class="invoice-action" aria-label="View invoice">···</button></td>
+                                </tr>
+
+                                <tr data-status="paid" data-id="INV-2026-002" data-customer="Phoenix Baker" data-email="phoenix@acme.com" data-amount="6800" data-issue="2026-11-28" data-due="2026-12-08">
+                                    <td><span class="invoice-id">INV-2026-002</span></td>
+                                    <td>
+                                        <div class="invoice-client">Phoenix Baker</div>
+                                        <small>phoenix@acme.com</small>
+                                    </td>
+                                    <td class="invoice-date">Nov 28, 2026</td>
+                                    <td class="invoice-date">Dec 08, 2026</td>
+                                    <td class="invoice-amount">$6,800</td>
+                                    <td><span class="invoice-status invoice-paid">Paid</span></td>
+                                    <td><button class="invoice-action" aria-label="View invoice">···</button></td>
+                                </tr>
+
+                                <tr data-status="pending" data-id="INV-2026-003" data-customer="Lana Steiner" data-email="lana@brightpixel.com" data-amount="3200" data-issue="2026-11-25" data-due="2026-12-15">
+                                    <td><span class="invoice-id">INV-2026-003</span></td>
+                                    <td>
+                                        <div class="invoice-client">Lana Steiner</div>
+                                        <small>lana@brightpixel.com</small>
+                                    </td>
+                                    <td class="invoice-date">Nov 25, 2026</td>
+                                    <td class="invoice-date">Dec 15, 2026</td>
+                                    <td class="invoice-amount">$3,200</td>
+                                    <td><span class="invoice-status invoice-pending">Pending</span></td>
+                                    <td><button class="invoice-action" aria-label="View invoice">···</button></td>
+                                </tr>
+
+                                <tr data-status="paid" data-id="INV-2026-004" data-customer="Demi Wilkinson" data-email="demi@techflow.io" data-amount="8900" data-issue="2026-11-20" data-due="2026-12-05">
+                                    <td><span class="invoice-id">INV-2026-004</span></td>
+                                    <td>
+                                        <div class="invoice-client">Demi Wilkinson</div>
+                                        <small>demi@techflow.io</small>
+                                    </td>
+                                    <td class="invoice-date">Nov 20, 2026</td>
+                                    <td class="invoice-date">Dec 05, 2026</td>
+                                    <td class="invoice-amount">$8,900</td>
+                                    <td><span class="invoice-status invoice-paid">Paid</span></td>
+                                    <td><button class="invoice-action" aria-label="View invoice">···</button></td>
+                                </tr>
+
+                                <tr data-status="overdue" data-id="INV-2026-005" data-customer="Candice Wu" data-email="candice@northstar.com" data-amount="2700" data-issue="2026-11-01" data-due="2026-11-15">
+                                    <td><span class="invoice-id">INV-2026-005</span></td>
+                                    <td>
+                                        <div class="invoice-client">Candice Wu</div>
+                                        <small>candice@northstar.com</small>
+                                    </td>
+                                    <td class="invoice-date">Nov 01, 2026</td>
+                                    <td class="invoice-date">Nov 15, 2026</td>
+                                    <td class="invoice-amount">$2,700</td>
+                                    <td><span class="invoice-status invoice-overdue">Overdue</span></td>
+                                    <td><button class="invoice-action" aria-label="View invoice">···</button></td>
+                                </tr>
+
+                                <tr data-status="paid" data-id="INV-2026-006" data-customer="Natali Craig" data-email="natali@layers.com" data-amount="5100" data-issue="2026-10-25" data-due="2026-11-10">
+                                    <td><span class="invoice-id">INV-2026-006</span></td>
+                                    <td>
+                                        <div class="invoice-client">Natali Craig</div>
+                                        <small>natali@layers.com</small>
+                                    </td>
+                                    <td class="invoice-date">Oct 25, 2026</td>
+                                    <td class="invoice-date">Nov 10, 2026</td>
+                                    <td class="invoice-amount">$5,100</td>
+                                    <td><span class="invoice-status invoice-paid">Paid</span></td>
+                                    <td><button class="invoice-action" aria-label="View invoice">···</button></td>
+                                </tr>
+
+                                <tr data-status="pending" data-id="INV-2026-007" data-customer="Drew Cano" data-email="drew@catalog.com" data-amount="4200" data-issue="2026-11-30" data-due="2026-12-20">
+                                    <td><span class="invoice-id">INV-2026-007</span></td>
+                                    <td>
+                                        <div class="invoice-client">Drew Cano</div>
+                                        <small>drew@catalog.com</small>
+                                    </td>
+                                    <td class="invoice-date">Nov 30, 2026</td>
+                                    <td class="invoice-date">Dec 20, 2026</td>
+                                    <td class="invoice-amount">$4,200</td>
+                                    <td><span class="invoice-status invoice-pending">Pending</span></td>
+                                    <td><button class="invoice-action" aria-label="View invoice">···</button></td>
+                                </tr>
+
+                                <tr data-status="paid" data-id="INV-2026-008" data-customer="Orlando Diggs" data-email="orlando@globalworks.com" data-amount="3050" data-issue="2026-10-15" data-due="2026-10-30">
+                                    <td><span class="invoice-id">INV-2026-008</span></td>
+                                    <td>
+                                        <div class="invoice-client">Orlando Diggs</div>
+                                        <small>orlando@globalworks.com</small>
+                                    </td>
+                                    <td class="invoice-date">Oct 15, 2026</td>
+                                    <td class="invoice-date">Oct 30, 2026</td>
+                                    <td class="invoice-amount">$3,050</td>
+                                    <td><span class="invoice-status invoice-paid">Paid</span></td>
+                                    <td><button class="invoice-action" aria-label="View invoice">···</button></td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                        <div class="invoice-empty" id="invoiceEmpty">
+                            No invoices found. Try adjusting your search or filter.
+                        </div>
+
+                    </div>
+
+                    <div class="invoice-table-footer">
+                        <p id="invoiceResultCount">Showing 8 invoices</p>
+                    </div>
+
+                </section>
+
+                <!-- FOOTER -->
+                <footer class="footer">
+                    <span>© 2026 Codexa. All rights reserved.</span>
+
+                    <div>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Support</a>
+                    </div>
+                </footer>
+
+            </div>
+
+        </div>
+
+    </main>
+</div>
+
+<!-- CREATE INVOICE MODAL -->
+<div class="invoice-modal-backdrop" id="invoiceModal">
+
+    <div class="invoice-modal">
+
+        <div class="invoice-modal-header">
+            <div>
+                <h2>Create New Invoice</h2>
+                <p>Enter the billing information below.</p>
+            </div>
+
+            <button class="invoice-modal-close" id="closeInvoiceModal" aria-label="Close modal">×</button>
+        </div>
+
+        <form class="invoice-form" id="invoiceForm">
+
+            <div class="invoice-form-group">
+                <label for="invoiceCustomer">Customer Name</label>
+                <input type="text" id="invoiceCustomer" placeholder="Enter customer name" required>
+            </div>
+
+            <div class="invoice-form-group">
+                <label for="invoiceEmail">Customer Email</label>
+                <input type="email" id="invoiceEmail" placeholder="customer@example.com" required>
+            </div>
+
+            <div class="invoice-form-group">
+                <label for="invoiceDescription">Description</label>
+                <textarea id="invoiceDescription" placeholder="Describe the billed service or product"></textarea>
+            </div>
+
+            <div class="invoice-form-group">
+                <label for="invoiceAmount">Invoice Amount (USD)</label>
+                <input type="number" id="invoiceAmount" min="0.01" step="0.01" placeholder="0.00" required>
+            </div>
+
+            <div class="invoice-form-group">
+                <label for="invoiceIssueDate">Issue Date</label>
+                <input type="date" id="invoiceIssueDate" required>
+            </div>
+
+            <div class="invoice-form-group">
+                <label for="invoiceDueDate">Due Date</label>
+                <input type="date" id="invoiceDueDate" required>
+            </div>
+
+            <div class="invoice-form-group">
+                <label for="invoiceStatus">Payment Status</label>
+                <select id="invoiceStatus">
+                    <option value="pending">Pending</option>
+                    <option value="paid">Paid</option>
+                </select>
+            </div>
+
+            <div class="invoice-form-actions">
+                <button type="button" class="button button-secondary" id="cancelInvoice">
+                    Cancel
+                </button>
+
+                <button type="submit" class="button button-primary">
+                    Create Invoice
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- VIEW INVOICE MODAL -->
+<div class="invoice-modal-backdrop" id="invoiceDetailModal">
+
+    <div class="invoice-modal">
+
+        <div class="invoice-modal-header">
+            <div>
+                <h2>Invoice Details</h2>
+                <p>Review the selected invoice information.</p>
+            </div>
+
+            <button class="invoice-modal-close" id="closeDetailModal" aria-label="Close modal">×</button>
+        </div>
+
+        <div class="invoice-detail" id="invoiceDetailContent"></div>
+
+        <div class="invoice-form-actions" style="margin-top:20px">
+            <button class="button button-secondary" id="printInvoice">
+                Print Invoice
+            </button>
+
+            <button class="button button-primary" id="closeDetailButton">
+                Close
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- TOAST -->
+<div class="invoice-toast" id="invoiceToast">
+    <span>✓</span>
+    <span id="invoiceToastMessage">Action completed.</span>
+</div>
+
+<script src="assets/js/app.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const tableBody = document.getElementById("invoiceTableBody");
+    const searchInput = document.getElementById("invoiceSearch");
+    const filterInput = document.getElementById("invoiceFilter");
+
+    const modal = document.getElementById("invoiceModal");
+    const detailModal = document.getElementById("invoiceDetailModal");
+
+    const form = document.getElementById("invoiceForm");
+
+    const toast = document.getElementById("invoiceToast");
+    const toastMessage = document.getElementById("invoiceToastMessage");
+
+    let toastTimeout;
+
+    function showInvoiceToast(message) {
+        toastMessage.textContent = message;
+        toast.classList.add("show");
+
+        clearTimeout(toastTimeout);
+
+        toastTimeout = setTimeout(() => {
+            toast.classList.remove("show");
+        }, 2800);
+    }
+
+    function getRows() {
+        return Array.from(tableBody.querySelectorAll("tr"));
+    }
+
+    function formatCurrency(amount) {
+        return new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency: "USD",
+            maximumFractionDigits: 2
+        }).format(amount);
+    }
+
+    function formatDate(dateString) {
+        return new Date(dateString + "T00:00:00").toLocaleDateString("en-US", {
+            month: "short",
+            day: "2-digit",
+            year: "numeric"
+        });
+    }
+
+    function updateInvoiceStats() {
+        const rows = getRows();
+
+        let revenue = 0;
+        let paid = 0;
+        let pending = 0;
+        let overdue = 0;
+
+        rows.forEach(row => {
+            const amount = Number(row.dataset.amount);
+
+            if (row.dataset.status === "paid") {
+                revenue += amount;
+                paid++;
+            } else if (row.dataset.status === "pending") {
+                pending++;
+            } else if (row.dataset.status === "overdue") {
+                overdue++;
+            }
+        });
+
+        document.getElementById("totalRevenue").textContent = formatCurrency(revenue);
+        document.getElementById("revenueSummary").textContent = formatCurrency(revenue);
+
+        document.getElementById("paidInvoices").textContent = paid;
+        document.getElementById("pendingInvoices").textContent = pending;
+        document.getElementById("overdueInvoices").textContent = overdue;
+
+        const total = rows.length || 1;
+
+        const paidPercent = (paid / total) * 100;
+        const pendingPercent = (pending / total) * 100;
+        const overduePercent = (overdue / total) * 100;
+
+        document.getElementById("paidPercentage").textContent = paidPercent.toFixed(1) + "%";
+        document.getElementById("pendingPercentage").textContent = pendingPercent.toFixed(1) + "%";
+        document.getElementById("overduePercentage").textContent = overduePercent.toFixed(1) + "%";
+
+        document.getElementById("paidBar").style.width = paidPercent + "%";
+        document.getElementById("pendingBar").style.width = pendingPercent + "%";
+        document.getElementById("overdueBar").style.width = overduePercent + "%";
+    }
+
+    // Search and filtering
+    function filterInvoices() {
+        const keyword = searchInput.value.toLowerCase().trim();
+        const status = filterInput.value;
+
+        const rows = getRows();
+
+        let visibleCount = 0;
+
+        rows.forEach(row => {
+            const invoiceId = row.dataset.id.toLowerCase();
+            const customer = row.dataset.customer.toLowerCase();
+            const email = row.dataset.email.toLowerCase();
+
+            const matchesSearch =
+                invoiceId.includes(keyword) ||
+                customer.includes(keyword) ||
+                email.includes(keyword);
+
+            const matchesStatus =
+                status === "all" ||
+                row.dataset.status === status;
+
+            const visible = matchesSearch && matchesStatus;
+
+            row.style.display = visible ? "" : "none";
+
+            if (visible) visibleCount++;
+        });
+
+        document.getElementById("invoiceEmpty").classList.toggle(
+            "show",
+            visibleCount === 0
+        );
+
+        document.getElementById("invoiceResultCount").textContent =
+            `Showing ${visibleCount} of ${rows.length} invoices`;
+    }
+
+    searchInput.addEventListener("input", filterInvoices);
+    filterInput.addEventListener("change", filterInvoices);
+
+    // Modal controls
+    function openModal() {
+        modal.classList.add("open");
+    }
+
+    function closeModal() {
+        modal.classList.remove("open");
+    }
+
+    function closeDetailModal() {
+        detailModal.classList.remove("open");
+    }
+
+    document.getElementById("createInvoice").addEventListener("click", () => {
+        const today = new Date().toISOString().split("T")[0];
+
+        document.getElementById("invoiceIssueDate").value = today;
+
+        const dueDate = new Date();
+        dueDate.setDate(dueDate.getDate() + 14);
+
+        document.getElementById("invoiceDueDate").value =
+            dueDate.toISOString().split("T")[0];
+
+        openModal();
+    });
+
+    document.getElementById("closeInvoiceModal").addEventListener("click", closeModal);
+    document.getElementById("cancelInvoice").addEventListener("click", closeModal);
+
+    document.getElementById("closeDetailModal").addEventListener("click", closeDetailModal);
+    document.getElementById("closeDetailButton").addEventListener("click", closeDetailModal);
+
+    modal.addEventListener("click", event => {
+        if (event.target === modal) closeModal();
+    });
+
+    detailModal.addEventListener("click", event => {
+        if (event.target === detailModal) closeDetailModal();
+    });
+
+    // Status markup
+    function statusMarkup(status) {
+        const labels = {
+            paid: "Paid",
+            pending: "Pending",
+            overdue: "Overdue"
+        };
+
+        return `<span class="invoice-status invoice-${status}">${labels[status]}</span>`;
+    }
+
+    // Generate invoice ID
+    function generateInvoiceId() {
+        const year = new Date().getFullYear();
+        const existingIds = getRows().map(row => row.dataset.id);
+
+        let number = existingIds.length + 1;
+        let id = `INV-${year}-${String(number).padStart(3, "0")}`;
+
+        while (existingIds.includes(id)) {
+            number++;
+            id = `INV-${year}-${String(number).padStart(3, "0")}`;
+        }
+
+        return id;
+    }
+
+    // Create invoice
+    form.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const customer = document.getElementById("invoiceCustomer").value.trim();
+        const email = document.getElementById("invoiceEmail").value.trim();
+        const description = document.getElementById("invoiceDescription").value.trim();
+        const amount = Number(document.getElementById("invoiceAmount").value);
+
+        const issueDate = document.getElementById("invoiceIssueDate").value;
+        const dueDate = document.getElementById("invoiceDueDate").value;
+
+        const status = document.getElementById("invoiceStatus").value;
+
+        if (!customer || !email || !Number.isFinite(amount) || amount <= 0 || !issueDate || !dueDate) {
+            showInvoiceToast("Please complete all required fields.");
+            return;
+        }
+
+        if (dueDate < issueDate) {
+            showInvoiceToast("Due date cannot be earlier than issue date.");
+            return;
+        }
+
+        const invoiceId = generateInvoiceId();
+
+        const row = document.createElement("tr");
+
+        row.dataset.status = status;
+        row.dataset.id = invoiceId;
+        row.dataset.customer = customer;
+        row.dataset.email = email;
+        row.dataset.amount = String(amount);
+        row.dataset.issue = issueDate;
+        row.dataset.due = dueDate;
+        row.dataset.description = description;
+
+        row.innerHTML = `
+            <td><span class="invoice-id"></span></td>
+
+            <td>
+                <div class="invoice-client"></div>
+                <small></small>
+            </td>
+
+            <td class="invoice-date"></td>
+            <td class="invoice-date"></td>
+            <td class="invoice-amount"></td>
+            <td></td>
+
+            <td>
+                <button class="invoice-action" aria-label="View invoice">···</button>
+            </td>
+        `;
+
+        row.querySelector(".invoice-id").textContent = invoiceId;
+        row.querySelector(".invoice-client").textContent = customer;
+        row.querySelector("td small").textContent = email;
+
+        const dates = row.querySelectorAll(".invoice-date");
+
+        dates[0].textContent = formatDate(issueDate);
+        dates[1].textContent = formatDate(dueDate);
+
+        row.querySelector(".invoice-amount").textContent = formatCurrency(amount);
+        row.querySelector("td:nth-child(6)").innerHTML = statusMarkup(status);
+
+        tableBody.prepend(row);
+
+        form.reset();
+        closeModal();
+
+        updateInvoiceStats();
+        filterInvoices();
+
+        showInvoiceToast("Invoice created successfully.");
+    });
+
+    // View invoice details
+    function showInvoiceDetails(row) {
+        const detail = document.getElementById("invoiceDetailContent");
+
+        const invoice = {
+            id: row.dataset.id,
+            customer: row.dataset.customer,
+            email: row.dataset.email,
+            amount: Number(row.dataset.amount),
+            issue: row.dataset.issue,
+            due: row.dataset.due,
+            status: row.dataset.status,
+            description: row.dataset.description || "No additional description."
+        };
+
+        detail.innerHTML = `
+            <div class="invoice-detail-row">
+                <span>Invoice ID</span>
+                <strong>${invoice.id}</strong>
+            </div>
+
+            <div class="invoice-detail-row">
+                <span>Customer</span>
+                <strong></strong>
+            </div>
+
+            <div class="invoice-detail-row">
+                <span>Email</span>
+                <strong></strong>
+            </div>
+
+            <div class="invoice-detail-row">
+                <span>Description</span>
+                <strong></strong>
+            </div>
+
+            <div class="invoice-detail-row">
+                <span>Issue Date</span>
+                <strong>${formatDate(invoice.issue)}</strong>
+            </div>
+
+            <div class="invoice-detail-row">
+                <span>Due Date</span>
+                <strong>${formatDate(invoice.due)}</strong>
+            </div>
+
+            <div class="invoice-detail-row">
+                <span>Payment Status</span>
+                <strong>${invoice.status.toUpperCase()}</strong>
+            </div>
+
+            <div class="invoice-detail-total">
+                <span>Total Amount</span>
+                <strong>${formatCurrency(invoice.amount)}</strong>
+            </div>
+        `;
+
+        const values = detail.querySelectorAll(".invoice-detail-row strong");
+
+        values[1].textContent = invoice.customer;
+        values[2].textContent = invoice.email;
+        values[3].textContent = invoice.description;
+
+        detailModal.classList.add("open");
+    }
+
+    tableBody.addEventListener("click", event => {
+        const button = event.target.closest(".invoice-action");
+
+        if (!button) return;
+
+        const row = button.closest("tr");
+
+        showInvoiceDetails(row);
+    });
+
+    // Print invoice detail
+    document.getElementById("printInvoice").addEventListener("click", () => {
+        window.print();
+    });
+
+    // Export CSV
+    document.getElementById("exportInvoices").addEventListener("click", () => {
+
+        const rows = getRows();
+
+        const data = [
+            ["Invoice ID", "Customer", "Email", "Issue Date", "Due Date", "Amount", "Status"]
+        ];
+
+        rows.forEach(row => {
+            data.push([
+                row.dataset.id,
+                row.dataset.customer,
+                row.dataset.email,
+                row.dataset.issue,
+                row.dataset.due,
+                row.dataset.amount,
+                row.dataset.status
+            ]);
+        });
+
+        const csv = data.map(row =>
+            row.map(value =>
+                `"${String(value).replace(/"/g, '""')}"`
+            ).join(",")
+        ).join("\n");
+
+        const blob = new Blob([csv], {
+            type: "text/csv;charset=utf-8;"
+        });
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "codexa-invoices.csv";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(url);
+
+        showInvoiceToast("Invoice data exported successfully.");
+    });
+
+    // Keyboard shortcut
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            closeModal();
+            closeDetailModal();
+        }
+    });
+
+    updateInvoiceStats();
+    filterInvoices();
+
+});
+</script>
+
+</body>
+</html>

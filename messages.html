@@ -1,0 +1,1013 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d12">
+
+    <title>Messages | Codexa Nexus Dashboard</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/messages.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">C</div>
+            <span>codexa<span class="brand-light">.</span></span>
+        </div>
+
+        <div class="workspace">
+            <div class="workspace-avatar">N</div>
+            <div class="workspace-info">
+                <strong>Nexus Workspace</strong>
+                <span>Personal Workspace</span>
+            </div>
+            <span class="workspace-arrow">⌄</span>
+        </div>
+
+        <div class="nav-section">
+            <span class="nav-label">WORKSPACE</span>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon">◫</span>
+                    <span>Overview</span>
+                </a>
+
+                <a href="analytics.html" class="nav-item">
+                    <span class="nav-icon">▥</span>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="projects.html" class="nav-item">
+                    <span class="nav-icon">▦</span>
+                    <span>Projects</span>
+                    <span class="nav-count">8</span>
+                </a>
+
+                <a href="team.html" class="nav-item">
+                    <span class="nav-icon">♙</span>
+                    <span>Team</span>
+                </a>
+
+                <a href="customers.html" class="nav-item">
+                    <span class="nav-icon">♧</span>
+                    <span>Customers</span>
+                </a>
+
+                <a href="invoices.html" class="nav-item">
+                    <span class="nav-icon">▤</span>
+                    <span>Invoices</span>
+                </a>
+
+                <a href="messages.html" class="nav-item active">
+                    <span class="nav-icon">✉</span>
+                    <span>Messages</span>
+                    <span class="notification-dot"></span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="nav-section">
+            <span class="nav-label">PREFERENCES</span>
+
+            <nav class="nav-menu">
+                <a href="settings.html" class="nav-item">
+                    <span class="nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+                <a href="help.html" class="nav-item">
+                    <span class="nav-icon">?</span>
+                    <span>Help Center</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="upgrade-card">
+                <div class="upgrade-icon">✦</div>
+                <strong>Upgrade your plan</strong>
+                <p>Unlock more features and take your workspace further.</p>
+                <button class="upgrade-button" id="upgradeButton">
+                    Explore Plans <span>→</span>
+                </button>
+            </div>
+
+            <div class="profile">
+                <div class="profile-avatar">JD</div>
+                <div class="profile-info">
+                    <strong>James Davidson</strong>
+                    <span>Administrator</span>
+                </div>
+                <button class="profile-menu" aria-label="Profile menu">···</button>
+            </div>
+
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+                <div class="breadcrumb">
+                    Workspace <span>/</span> <strong>Messages</strong>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+
+                <label class="search-box">
+                    <span>⌕</span>
+                    <input type="search" id="globalSearch" placeholder="Search anything...">
+                    <kbd>⌘ K</kbd>
+                </label>
+
+                <button class="icon-button" id="notificationButton" aria-label="Notifications">♧<i></i></button>
+                <button class="icon-button" id="helpButton" aria-label="Help">?</button>
+
+                <div class="topbar-avatar">JD</div>
+
+            </div>
+        </header>
+
+
+        <!-- CONTENT WRAPPER -->
+        <div class="content-wrapper">
+
+            <div class="messages-content">
+
+                <!-- PAGE HEADING -->
+                <section class="messages-heading">
+
+                    <div>
+                        <div class="eyebrow">WORKSPACE / COMMUNICATION</div>
+                        <h1>Messages</h1>
+                        <p>Stay connected with your team and manage your conversations.</p>
+                    </div>
+
+                    <div class="message-actions">
+
+                        <button class="button button-secondary" id="newMessageButton">
+                            ＋ <span>New Conversation</span>
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <!-- MESSAGES PANEL -->
+                <section class="messages-panel" id="messagesPanel">
+
+                    <!-- CONVERSATION LIST -->
+                    <aside class="conversation-panel">
+
+                        <div class="conversation-header">
+
+                            <div class="conversation-header-top">
+                                <h2>Conversations</h2>
+                                <span class="conversation-total" id="conversationCount">06</span>
+                            </div>
+
+                            <label class="conversation-search">
+                                <span>⌕</span>
+                                <input
+                                    type="search"
+                                    id="conversationSearch"
+                                    placeholder="Search conversations..."
+                                >
+                            </label>
+
+                        </div>
+
+
+                        <!-- FILTERS -->
+                        <div class="conversation-filters">
+
+                            <button class="conversation-filter active" data-filter="all">
+                                All
+                            </button>
+
+                            <button class="conversation-filter" data-filter="unread">
+                                Unread
+                            </button>
+
+                            <button class="conversation-filter" data-filter="online">
+                                Online
+                            </button>
+
+                        </div>
+
+
+                        <!-- CONVERSATION ITEMS -->
+                        <div class="conversation-list" id="conversationList">
+                            <!-- Generated by JavaScript -->
+                        </div>
+
+                    </aside>
+
+
+                    <!-- CHAT PANEL -->
+                    <section class="chat-panel">
+
+                        <!-- CHAT HEADER -->
+                        <header class="chat-header">
+
+                            <div class="chat-contact">
+
+                                <button
+                                    class="chat-icon-button chat-back-button"
+                                    id="backToConversations"
+                                    aria-label="Back to conversations"
+                                >
+                                    ←
+                                </button>
+
+                                <div class="chat-contact-avatar avatar-purple" id="chatAvatar">
+                                    AM
+                                </div>
+
+                                <div class="chat-contact-info">
+                                    <h3 id="chatName">Alex Morgan</h3>
+                                    <p id="chatStatus">Online</p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="chat-header-actions">
+
+                                <button class="chat-icon-button" id="searchChat" aria-label="Search messages">
+                                    ⌕
+                                </button>
+
+                                <button class="chat-icon-button" id="contactInfo" aria-label="Contact information">
+                                    ⓘ
+                                </button>
+
+                                <button class="chat-icon-button" id="moreOptions" aria-label="More options">
+                                    ···
+                                </button>
+
+                            </div>
+
+                        </header>
+
+
+                        <!-- CHAT BODY -->
+                        <div class="chat-body" id="chatBody">
+                            <!-- Generated by JavaScript -->
+                        </div>
+
+
+                        <!-- MESSAGE COMPOSER -->
+                        <footer class="chat-composer">
+
+                            <form id="messageForm">
+
+                                <div class="chat-input-wrapper">
+
+                                    <button
+                                        type="button"
+                                        class="chat-attachment"
+                                        id="attachmentButton"
+                                        aria-label="Attach file"
+                                    >
+                                        ＋
+                                    </button>
+
+                                    <input
+                                        type="text"
+                                        id="messageInput"
+                                        placeholder="Write a message..."
+                                        autocomplete="off"
+                                        required
+                                    >
+
+                                    <button type="submit" class="chat-send-button">
+                                        Send <span>↗</span>
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                            <p class="chat-hint">
+                                Press Enter to send your message.
+                            </p>
+
+                        </footer>
+
+                    </section>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- TOAST -->
+<div class="message-toast" id="messageToast">
+    <span>✓</span>
+    <span id="toastMessage">Message sent successfully.</span>
+</div>
+
+
+<!-- MAIN JAVASCRIPT -->
+<script src="assets/js/app.js"></script>
+
+
+<!-- MESSAGES JAVASCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    /* =====================================
+       CONVERSATION DATA
+    ===================================== */
+
+    const conversations = [
+        {
+            id: 1,
+            name: "Alex Morgan",
+            initials: "AM",
+            color: "avatar-purple",
+            online: true,
+            unread: 2,
+            time: "10:42 AM",
+            preview: "That sounds great! Let's proceed.",
+            messages: [
+                {
+                    text: "Hey James, how is the new project going?",
+                    time: "10:30 AM",
+                    sent: false
+                },
+                {
+                    text: "It's going really well. We have completed most of the design.",
+                    time: "10:34 AM",
+                    sent: true
+                },
+                {
+                    text: "That's great news! Do you think we can review it this week?",
+                    time: "10:38 AM",
+                    sent: false
+                },
+                {
+                    text: "Absolutely. I'll prepare everything for the review.",
+                    time: "10:40 AM",
+                    sent: true
+                },
+                {
+                    text: "That sounds great! Let's proceed.",
+                    time: "10:42 AM",
+                    sent: false
+                }
+            ]
+        },
+        {
+            id: 2,
+            name: "Sophia Williams",
+            initials: "SW",
+            color: "avatar-pink",
+            online: true,
+            unread: 0,
+            time: "09:25 AM",
+            preview: "I've sent you the updated files.",
+            messages: [
+                {
+                    text: "Hi James, I have finished the latest updates.",
+                    time: "09:15 AM",
+                    sent: false
+                },
+                {
+                    text: "Perfect. Please send me the updated files.",
+                    time: "09:20 AM",
+                    sent: true
+                },
+                {
+                    text: "I've sent you the updated files.",
+                    time: "09:25 AM",
+                    sent: false
+                }
+            ]
+        },
+        {
+            id: 3,
+            name: "Daniel Carter",
+            initials: "DC",
+            color: "avatar-blue",
+            online: false,
+            unread: 1,
+            time: "Yesterday",
+            preview: "Can we schedule a meeting tomorrow?",
+            messages: [
+                {
+                    text: "We need to discuss the upcoming campaign.",
+                    time: "Yesterday",
+                    sent: false
+                },
+                {
+                    text: "Sure, let me check my schedule.",
+                    time: "Yesterday",
+                    sent: true
+                },
+                {
+                    text: "Can we schedule a meeting tomorrow?",
+                    time: "Yesterday",
+                    sent: false
+                }
+            ]
+        },
+        {
+            id: 4,
+            name: "Emily Johnson",
+            initials: "EJ",
+            color: "avatar-green",
+            online: true,
+            unread: 0,
+            time: "Yesterday",
+            preview: "Thank you for your help!",
+            messages: [
+                {
+                    text: "The customer presentation is ready.",
+                    time: "Yesterday",
+                    sent: false
+                },
+                {
+                    text: "Excellent work, Emily!",
+                    time: "Yesterday",
+                    sent: true
+                },
+                {
+                    text: "Thank you for your help!",
+                    time: "Yesterday",
+                    sent: false
+                }
+            ]
+        },
+        {
+            id: 5,
+            name: "Michael Brown",
+            initials: "MB",
+            color: "avatar-orange",
+            online: false,
+            unread: 0,
+            time: "Mon",
+            preview: "I'll get back to you shortly.",
+            messages: [
+                {
+                    text: "Could you review the invoice?",
+                    time: "Mon",
+                    sent: false
+                },
+                {
+                    text: "Of course. I'll take a look.",
+                    time: "Mon",
+                    sent: true
+                },
+                {
+                    text: "I'll get back to you shortly.",
+                    time: "Mon",
+                    sent: false
+                }
+            ]
+        },
+        {
+            id: 6,
+            name: "Olivia Davis",
+            initials: "OD",
+            color: "avatar-cyan",
+            online: false,
+            unread: 0,
+            time: "Mon",
+            preview: "Looking forward to working together.",
+            messages: [
+                {
+                    text: "Thank you for the proposal.",
+                    time: "Mon",
+                    sent: false
+                },
+                {
+                    text: "You're welcome. Let me know if you need anything.",
+                    time: "Mon",
+                    sent: true
+                },
+                {
+                    text: "Looking forward to working together.",
+                    time: "Mon",
+                    sent: false
+                }
+            ]
+        }
+    ];
+
+
+    /* =====================================
+       ELEMENT REFERENCES
+    ===================================== */
+
+    const conversationList = document.getElementById("conversationList");
+    const conversationSearch = document.getElementById("conversationSearch");
+    const chatBody = document.getElementById("chatBody");
+    const messageInput = document.getElementById("messageInput");
+    const messageForm = document.getElementById("messageForm");
+    const messagesPanel = document.getElementById("messagesPanel");
+
+    let activeConversationId = 1;
+    let currentFilter = "all";
+
+
+    /* =====================================
+       HELPERS
+    ===================================== */
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
+
+    function getActiveConversation() {
+        return conversations.find(
+            conversation => conversation.id === activeConversationId
+        );
+    }
+
+    function showToast(message) {
+        const toast = document.getElementById("messageToast");
+        const toastMessage = document.getElementById("toastMessage");
+
+        toastMessage.textContent = message;
+        toast.classList.add("show");
+
+        clearTimeout(showToast.timeout);
+
+        showToast.timeout = setTimeout(() => {
+            toast.classList.remove("show");
+        }, 2500);
+    }
+
+
+    /* =====================================
+       UPDATE STATISTICS
+    ===================================== */
+
+    function updateStatistics() {
+
+        const totalUnread = conversations.reduce(
+            (total, conversation) => total + conversation.unread,
+            0
+        );
+
+        const totalOnline = conversations.filter(
+            conversation => conversation.online
+        ).length;
+
+        document.getElementById("totalConversations").textContent =
+            conversations.length;
+
+        document.getElementById("totalUnread").textContent =
+            totalUnread;
+
+        document.getElementById("totalOnline").textContent =
+            totalOnline;
+
+        document.getElementById("conversationCount").textContent =
+            String(conversations.length).padStart(2, "0");
+    }
+
+
+    /* =====================================
+       RENDER CONVERSATIONS
+    ===================================== */
+
+    function renderConversations() {
+
+        const searchValue = conversationSearch.value
+            .toLowerCase()
+            .trim();
+
+        const filtered = conversations.filter(conversation => {
+
+            const matchesSearch =
+                conversation.name.toLowerCase().includes(searchValue) ||
+                conversation.preview.toLowerCase().includes(searchValue);
+
+            const matchesFilter =
+                currentFilter === "all" ||
+                (currentFilter === "unread" && conversation.unread > 0) ||
+                (currentFilter === "online" && conversation.online);
+
+            return matchesSearch && matchesFilter;
+        });
+
+        if (filtered.length === 0) {
+            conversationList.innerHTML = `
+                <div class="conversation-empty">
+                    No conversations found.
+                </div>
+            `;
+            return;
+        }
+
+        conversationList.innerHTML = filtered.map(conversation => `
+            <div
+                class="conversation-item ${
+                    conversation.id === activeConversationId ? "active" : ""
+                }"
+                data-id="${conversation.id}"
+            >
+
+                <div class="conversation-avatar ${conversation.color} ${
+                    conversation.online ? "online" : ""
+                }">
+                    ${escapeHTML(conversation.initials)}
+                </div>
+
+                <div class="conversation-info">
+
+                    <div class="conversation-top">
+                        <span class="conversation-name">
+                            ${escapeHTML(conversation.name)}
+                        </span>
+
+                        <span class="conversation-time">
+                            ${escapeHTML(conversation.time)}
+                        </span>
+                    </div>
+
+                    <div class="conversation-bottom">
+
+                        <span class="conversation-preview">
+                            ${escapeHTML(conversation.preview)}
+                        </span>
+
+                        ${
+                            conversation.unread > 0
+                                ? `<span class="conversation-unread">${conversation.unread}</span>`
+                                : ""
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+        `).join("");
+
+        conversationList.querySelectorAll(".conversation-item").forEach(item => {
+
+            item.addEventListener("click", () => {
+                openConversation(Number(item.dataset.id));
+            });
+
+        });
+    }
+
+
+    /* =====================================
+       OPEN CONVERSATION
+    ===================================== */
+
+    function openConversation(id) {
+
+        const conversation = conversations.find(
+            item => item.id === id
+        );
+
+        if (!conversation) return;
+
+        activeConversationId = id;
+        conversation.unread = 0;
+
+        const chatAvatar = document.getElementById("chatAvatar");
+        const chatStatus = document.getElementById("chatStatus");
+
+        chatAvatar.textContent = conversation.initials;
+        chatAvatar.className =
+            `chat-contact-avatar ${conversation.color}`;
+
+        document.getElementById("chatName").textContent =
+            conversation.name;
+
+        chatStatus.textContent =
+            conversation.online ? "Online" : "Offline";
+
+        chatStatus.classList.toggle(
+            "offline",
+            !conversation.online
+        );
+
+        renderMessages(conversation);
+        renderConversations();
+        updateStatistics();
+
+        messagesPanel.classList.remove("show-conversations");
+    }
+
+
+    /* =====================================
+       RENDER CHAT MESSAGES
+    ===================================== */
+
+    function renderMessages(conversation) {
+
+        chatBody.innerHTML = `
+            <div class="chat-date">Today</div>
+
+            ${conversation.messages.map(message => `
+                <div class="chat-message ${message.sent ? "sent" : ""}">
+
+                    ${
+                        message.sent
+                            ? ""
+                            : `
+                                <div class="chat-message-avatar">
+                                    ${escapeHTML(conversation.initials)}
+                                </div>
+                            `
+                    }
+
+                    <div class="chat-message-content">
+
+                        <div class="chat-message-bubble">
+                            ${escapeHTML(message.text)}
+                        </div>
+
+                        <span class="chat-message-meta">
+                            ${escapeHTML(message.time)}
+                        </span>
+
+                    </div>
+
+                </div>
+            `).join("")}
+        `;
+
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+
+    /* =====================================
+       SEND MESSAGE
+    ===================================== */
+
+    function sendMessage(text) {
+
+        const conversation = getActiveConversation();
+
+        if (!conversation || !text.trim()) return;
+
+        const currentTime = new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+
+        conversation.messages.push({
+            text: text.trim(),
+            time: currentTime,
+            sent: true
+        });
+
+        conversation.preview = text.trim();
+        conversation.time = currentTime;
+
+        renderMessages(conversation);
+        renderConversations();
+        updateStatistics();
+    }
+
+
+    /* =====================================
+       MESSAGE FORM
+    ===================================== */
+
+    messageForm.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        const message = messageInput.value.trim();
+
+        if (!message) return;
+
+        sendMessage(message);
+
+        messageInput.value = "";
+        messageInput.focus();
+
+    });
+
+
+    /* =====================================
+       SEARCH CONVERSATIONS
+    ===================================== */
+
+    conversationSearch.addEventListener("input", () => {
+        renderConversations();
+    });
+
+
+    /* =====================================
+       FILTER CONVERSATIONS
+    ===================================== */
+
+    document.querySelectorAll(".conversation-filter").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            document.querySelectorAll(".conversation-filter").forEach(item => {
+                item.classList.remove("active");
+            });
+
+            button.classList.add("active");
+            currentFilter = button.dataset.filter;
+
+            renderConversations();
+
+        });
+
+    });
+
+
+    /* =====================================
+       MOBILE NAVIGATION
+    ===================================== */
+
+    document.getElementById("backToConversations")
+        .addEventListener("click", () => {
+
+            messagesPanel.classList.add("show-conversations");
+
+        });
+
+
+    /* =====================================
+       SEARCH CHAT
+    ===================================== */
+
+    document.getElementById("searchChat")
+        .addEventListener("click", () => {
+
+            const keyword = prompt(
+                "Enter a keyword to search in this conversation:"
+            );
+
+            if (!keyword || !keyword.trim()) return;
+
+            const conversation = getActiveConversation();
+
+            const results = conversation.messages.filter(message =>
+                message.text.toLowerCase().includes(
+                    keyword.toLowerCase().trim()
+                )
+            );
+
+            showToast(
+                results.length > 0
+                    ? `${results.length} matching message(s) found.`
+                    : "No matching messages found."
+            );
+
+        });
+
+
+    /* =====================================
+       CONTACT INFORMATION
+    ===================================== */
+
+    document.getElementById("contactInfo")
+        .addEventListener("click", () => {
+
+            const conversation = getActiveConversation();
+
+            alert(
+                "CONTACT INFORMATION\n\n" +
+                "Name: " + conversation.name + "\n" +
+                "Status: " + (
+                    conversation.online ? "Online" : "Offline"
+                ) + "\n" +
+                "Messages: " + conversation.messages.length
+            );
+
+        });
+
+
+    /* =====================================
+       MORE OPTIONS
+    ===================================== */
+
+    document.getElementById("moreOptions")
+        .addEventListener("click", () => {
+
+            showToast("More conversation options coming soon.");
+
+        });
+
+
+    /* =====================================
+       NEW CONVERSATION
+    ===================================== */
+
+    document.getElementById("newMessageButton")
+        .addEventListener("click", () => {
+
+            const contactName = prompt("Enter the contact name:");
+
+            if (!contactName || !contactName.trim()) return;
+
+            const cleanName = contactName.trim();
+
+            const existing = conversations.find(conversation =>
+                conversation.name.toLowerCase() === cleanName.toLowerCase()
+            );
+
+            if (existing) {
+                openConversation(existing.id);
+                return;
+            }
+
+            const initials = cleanName
+                .split(/\s+/)
+                .slice(0, 2)
+                .map(part => part.charAt(0).toUpperCase())
+                .join("");
+
+            const newConversation = {
+                id: Date.now(),
+                name: cleanName,
+                initials: initials,
+                color: "avatar-purple",
+                online: false,
+                unread: 0,
+                time: "Now",
+                preview: "Start a new conversation",
+                messages: []
+            };
+
+            conversations.unshift(newConversation);
+
+            openConversation(newConversation.id);
+            renderConversations();
+            updateStatistics();
+
+            messageInput.focus();
+
+            showToast("New conversation created.");
+
+        });
+
+
+    /* =====================================
+       ATTACHMENT BUTTON
+    ===================================== */
+
+    document.getElementById("attachmentButton")
+        .addEventListener("click", () => {
+
+            showToast("File attachment functionality coming soon.");
+
+        });
+
+
+    /* =====================================
+       INITIALIZATION
+    ===================================== */
+
+    renderConversations();
+
+    updateStatistics();
+
+    openConversation(activeConversationId);
+
+});
+</script>
+
+</body>
+</html>

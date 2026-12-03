@@ -1,0 +1,837 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d12">
+
+    <title>Customers | Codexa Nexus Dashboard</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/customers.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">C</div>
+            <span>codexa<span class="brand-light">.</span></span>
+        </div>
+
+        <div class="workspace">
+            <div class="workspace-avatar">N</div>
+            <div class="workspace-info">
+                <strong>Nexus Workspace</strong>
+                <span>Personal Workspace</span>
+            </div>
+            <span class="workspace-arrow">⌄</span>
+        </div>
+
+        <div class="nav-section">
+            <span class="nav-label">WORKSPACE</span>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon">◫</span>
+                    <span>Overview</span>
+                </a>
+
+                <a href="analytics.html" class="nav-item">
+                    <span class="nav-icon">▥</span>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="projects.html" class="nav-item">
+                    <span class="nav-icon">▦</span>
+                    <span>Projects</span>
+                    <span class="nav-count">8</span>
+                </a>
+
+                <a href="team.html" class="nav-item">
+                    <span class="nav-icon">♙</span>
+                    <span>Team</span>
+                </a>
+
+                <a href="customers.html" class="nav-item active">
+                    <span class="nav-icon">♧</span>
+                    <span>Customers</span>
+                </a>
+
+                <a href="invoices.html" class="nav-item">
+                    <span class="nav-icon">▤</span>
+                    <span>Invoices</span>
+                </a>
+
+                <a href="messages.html" class="nav-item">
+                    <span class="nav-icon">✉</span>
+                    <span>Messages</span>
+                    <span class="notification-dot"></span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="nav-section">
+            <span class="nav-label">PREFERENCES</span>
+
+            <nav class="nav-menu">
+                <a href="settings.html" class="nav-item">
+                    <span class="nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+                <a href="help.html" class="nav-item">
+                    <span class="nav-icon">?</span>
+                    <span>Help Center</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="upgrade-card">
+                <div class="upgrade-icon">✦</div>
+                <strong>Upgrade your plan</strong>
+                <p>Unlock more features and take your workspace further.</p>
+                <button class="upgrade-button" id="upgradeButton">
+                    Explore Plans <span>→</span>
+                </button>
+            </div>
+
+            <div class="profile">
+                <div class="profile-avatar">JD</div>
+                <div class="profile-info">
+                    <strong>James Davidson</strong>
+                    <span>Administrator</span>
+                </div>
+                <button class="profile-menu" aria-label="Profile menu">···</button>
+            </div>
+
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+                <div class="breadcrumb">
+                    Workspace <span>/</span> <strong>Customers</strong>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+
+                <label class="search-box">
+                    <span>⌕</span>
+                    <input type="search" id="globalSearch" placeholder="Search anything...">
+                    <kbd>⌘ K</kbd>
+                </label>
+
+                <button class="icon-button" id="notificationButton" aria-label="Notifications">♧<i></i></button>
+                <button class="icon-button" id="helpButton" aria-label="Help">?</button>
+
+                <div class="topbar-avatar">JD</div>
+
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+
+            <div class="customers-content">
+
+                <!-- PAGE HEADING -->
+                <section class="customers-heading">
+
+                    <div>
+                        <div class="eyebrow">WORKSPACE / CUSTOMER MANAGEMENT</div>
+                        <h1>Customers</h1>
+                        <p>Manage your customer relationships and keep track of your business connections.</p>
+                    </div>
+
+                    <div class="customer-actions">
+
+                        <button class="button button-secondary" id="exportCustomers">
+                            ↓ <span>Export</span>
+                        </button>
+
+                        <button class="button button-primary" id="addCustomer">
+                            ＋ <span>Add Customer</span>
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <!-- STATISTICS -->
+                <section class="customer-stats">
+
+                    <article class="customer-stat">
+                        <div class="customer-stat-top">
+                            <span class="customer-stat-label">Total Customers</span>
+                            <span class="customer-stat-icon customer-purple">♧</span>
+                        </div>
+
+                        <strong class="customer-stat-value" id="totalCustomers">8</strong>
+
+                        <div class="customer-stat-footer">
+                            <span class="trend positive">+12.5%</span>
+                            <span>Compared to last month</span>
+                        </div>
+                    </article>
+
+                    <article class="customer-stat">
+                        <div class="customer-stat-top">
+                            <span class="customer-stat-label">Active Customers</span>
+                            <span class="customer-stat-icon customer-blue">✓</span>
+                        </div>
+
+                        <strong class="customer-stat-value" id="activeCustomers">5</strong>
+
+                        <div class="customer-stat-footer">
+                            <span>Currently active</span>
+                        </div>
+                    </article>
+
+                    <article class="customer-stat">
+                        <div class="customer-stat-top">
+                            <span class="customer-stat-label">New Customers</span>
+                            <span class="customer-stat-icon customer-green">＋</span>
+                        </div>
+
+                        <strong class="customer-stat-value" id="newCustomers">3</strong>
+
+                        <div class="customer-stat-footer">
+                            <span>Added this month</span>
+                        </div>
+                    </article>
+
+                    <article class="customer-stat">
+                        <div class="customer-stat-top">
+                            <span class="customer-stat-label">Inactive Customers</span>
+                            <span class="customer-stat-icon customer-orange">◷</span>
+                        </div>
+
+                        <strong class="customer-stat-value" id="inactiveCustomers">1</strong>
+
+                        <div class="customer-stat-footer">
+                            <span>Need your attention</span>
+                        </div>
+                    </article>
+
+                </section>
+
+                <!-- CUSTOMER DIRECTORY -->
+                <section class="customer-panel">
+
+                    <div class="customer-panel-header">
+
+                        <div class="customer-panel-title">
+                            <h2>Customer Directory</h2>
+                            <p>View and manage all your customer information.</p>
+                        </div>
+
+                        <div class="customer-toolbar">
+
+                            <label class="customer-search">
+                                <span>⌕</span>
+                                <input type="search" id="customerSearch" placeholder="Search customers...">
+                            </label>
+
+                            <select class="customer-filter" id="customerFilter" aria-label="Filter customers">
+                                <option value="all">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                                <option value="pending">Pending</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="customer-table-wrap">
+
+                        <table class="customer-table">
+
+                            <thead>
+                                <tr>
+                                    <th>CUSTOMER</th>
+                                    <th>COMPANY</th>
+                                    <th>STATUS</th>
+                                    <th>TOTAL SPENT</th>
+                                    <th>JOINED DATE</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="customerTableBody">
+
+                                <tr data-status="active" data-name="Olivia Rhye" data-email="olivia@untitledui.com" data-company="Untitled UI" data-spent="12450">
+                                    <td>
+                                        <div class="customer-info">
+                                            <div class="customer-avatar avatar-purple">OR</div>
+                                            <div>
+                                                <div class="customer-name">Olivia Rhye</div>
+                                                <div class="customer-email">olivia@untitledui.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="customer-company">Untitled UI</div>
+                                        <small>Design Agency</small>
+                                    </td>
+                                    <td><span class="customer-status status-active">Active</span></td>
+                                    <td class="customer-spending">$12,450</td>
+                                    <td class="customer-date">Nov 12, 2026</td>
+                                    <td><button class="customer-menu" aria-label="Customer actions">···</button></td>
+                                </tr>
+
+                                <tr data-status="active" data-name="Phoenix Baker" data-email="phoenix@acme.com" data-company="Acme Corporation" data-spent="8900">
+                                    <td>
+                                        <div class="customer-info">
+                                            <div class="customer-avatar avatar-blue">PB</div>
+                                            <div>
+                                                <div class="customer-name">Phoenix Baker</div>
+                                                <div class="customer-email">phoenix@acme.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="customer-company">Acme Corporation</div>
+                                        <small>Technology</small>
+                                    </td>
+                                    <td><span class="customer-status status-active">Active</span></td>
+                                    <td class="customer-spending">$8,900</td>
+                                    <td class="customer-date">Nov 08, 2026</td>
+                                    <td><button class="customer-menu" aria-label="Customer actions">···</button></td>
+                                </tr>
+
+                                <tr data-status="pending" data-name="Lana Steiner" data-email="lana@brightpixel.com" data-company="Bright Pixel" data-spent="5600">
+                                    <td>
+                                        <div class="customer-info">
+                                            <div class="customer-avatar avatar-pink">LS</div>
+                                            <div>
+                                                <div class="customer-name">Lana Steiner</div>
+                                                <div class="customer-email">lana@brightpixel.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="customer-company">Bright Pixel</div>
+                                        <small>Creative Studio</small>
+                                    </td>
+                                    <td><span class="customer-status status-pending">Pending</span></td>
+                                    <td class="customer-spending">$5,600</td>
+                                    <td class="customer-date">Oct 29, 2026</td>
+                                    <td><button class="customer-menu" aria-label="Customer actions">···</button></td>
+                                </tr>
+
+                                <tr data-status="active" data-name="Demi Wilkinson" data-email="demi@techflow.io" data-company="TechFlow" data-spent="15200">
+                                    <td>
+                                        <div class="customer-info">
+                                            <div class="customer-avatar avatar-green">DW</div>
+                                            <div>
+                                                <div class="customer-name">Demi Wilkinson</div>
+                                                <div class="customer-email">demi@techflow.io</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="customer-company">TechFlow</div>
+                                        <small>Software Company</small>
+                                    </td>
+                                    <td><span class="customer-status status-active">Active</span></td>
+                                    <td class="customer-spending">$15,200</td>
+                                    <td class="customer-date">Oct 21, 2026</td>
+                                    <td><button class="customer-menu" aria-label="Customer actions">···</button></td>
+                                </tr>
+
+                                <tr data-status="inactive" data-name="Candice Wu" data-email="candice@northstar.com" data-company="Northstar" data-spent="3200">
+                                    <td>
+                                        <div class="customer-info">
+                                            <div class="customer-avatar avatar-orange">CW</div>
+                                            <div>
+                                                <div class="customer-name">Candice Wu</div>
+                                                <div class="customer-email">candice@northstar.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="customer-company">Northstar</div>
+                                        <small>Consulting</small>
+                                    </td>
+                                    <td><span class="customer-status status-inactive">Inactive</span></td>
+                                    <td class="customer-spending">$3,200</td>
+                                    <td class="customer-date">Oct 15, 2026</td>
+                                    <td><button class="customer-menu" aria-label="Customer actions">···</button></td>
+                                </tr>
+
+                                <tr data-status="active" data-name="Natali Craig" data-email="natali@layers.com" data-company="Layers" data-spent="7800">
+                                    <td>
+                                        <div class="customer-info">
+                                            <div class="customer-avatar avatar-cyan">NC</div>
+                                            <div>
+                                                <div class="customer-name">Natali Craig</div>
+                                                <div class="customer-email">natali@layers.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="customer-company">Layers</div>
+                                        <small>Digital Products</small>
+                                    </td>
+                                    <td><span class="customer-status status-active">Active</span></td>
+                                    <td class="customer-spending">$7,800</td>
+                                    <td class="customer-date">Oct 10, 2026</td>
+                                    <td><button class="customer-menu" aria-label="Customer actions">···</button></td>
+                                </tr>
+
+                                <tr data-status="active" data-name="Drew Cano" data-email="drew@catalog.com" data-company="Catalog" data-spent="6400">
+                                    <td>
+                                        <div class="customer-info">
+                                            <div class="customer-avatar avatar-purple">DC</div>
+                                            <div>
+                                                <div class="customer-name">Drew Cano</div>
+                                                <div class="customer-email">drew@catalog.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="customer-company">Catalog</div>
+                                        <small>Retail</small>
+                                    </td>
+                                    <td><span class="customer-status status-active">Active</span></td>
+                                    <td class="customer-spending">$6,400</td>
+                                    <td class="customer-date">Sep 28, 2026</td>
+                                    <td><button class="customer-menu" aria-label="Customer actions">···</button></td>
+                                </tr>
+
+                                <tr data-status="pending" data-name="Orlando Diggs" data-email="orlando@globalworks.com" data-company="Global Works" data-spent="2100">
+                                    <td>
+                                        <div class="customer-info">
+                                            <div class="customer-avatar avatar-blue">OD</div>
+                                            <div>
+                                                <div class="customer-name">Orlando Diggs</div>
+                                                <div class="customer-email">orlando@globalworks.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="customer-company">Global Works</div>
+                                        <small>Business Services</small>
+                                    </td>
+                                    <td><span class="customer-status status-pending">Pending</span></td>
+                                    <td class="customer-spending">$2,100</td>
+                                    <td class="customer-date">Sep 20, 2026</td>
+                                    <td><button class="customer-menu" aria-label="Customer actions">···</button></td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                        <div class="customer-empty" id="customerEmpty">
+                            No customers found. Try another search or filter.
+                        </div>
+
+                    </div>
+
+                    <div class="customer-table-footer">
+                        <p id="customerResultCount">Showing 8 customers</p>
+
+                        <div class="pagination">
+                            <button disabled aria-label="Previous page">‹</button>
+                            <button class="active">1</button>
+                            <button disabled aria-label="Next page">›</button>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- FOOTER -->
+                <footer class="footer">
+                    <span>© 2026 Codexa. All rights reserved.</span>
+
+                    <div>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Support</a>
+                    </div>
+                </footer>
+
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- ADD CUSTOMER MODAL -->
+<div class="customer-modal-backdrop" id="customerModal">
+
+    <div class="customer-modal">
+
+        <div class="customer-modal-header">
+            <div>
+                <h2>Add New Customer</h2>
+                <p>Add a new customer to your directory.</p>
+            </div>
+
+            <button class="customer-modal-close" id="closeCustomerModal" aria-label="Close modal">×</button>
+        </div>
+
+        <form class="customer-form" id="customerForm">
+
+            <div class="customer-form-group">
+                <label for="customerName">Full Name</label>
+                <input type="text" id="customerName" placeholder="Enter customer name" required>
+            </div>
+
+            <div class="customer-form-group">
+                <label for="customerEmail">Email Address</label>
+                <input type="email" id="customerEmail" placeholder="name@example.com" required>
+            </div>
+
+            <div class="customer-form-group">
+                <label for="customerCompany">Company</label>
+                <input type="text" id="customerCompany" placeholder="Enter company name" required>
+            </div>
+
+            <div class="customer-form-group">
+                <label for="customerStatus">Customer Status</label>
+                <select id="customerStatus" required>
+                    <option value="active">Active</option>
+                    <option value="pending">Pending</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+            </div>
+
+            <div class="customer-form-actions">
+                <button type="button" class="button button-secondary" id="cancelCustomer">
+                    Cancel
+                </button>
+
+                <button type="submit" class="button button-primary">
+                    Add Customer
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="customer-toast" id="customerToast">
+    <span>✓</span>
+    <span id="customerToastMessage">Action completed.</span>
+</div>
+
+<script src="assets/js/app.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const tableBody = document.getElementById("customerTableBody");
+    const searchInput = document.getElementById("customerSearch");
+    const filterInput = document.getElementById("customerFilter");
+
+    const modal = document.getElementById("customerModal");
+    const form = document.getElementById("customerForm");
+
+    const emptyState = document.getElementById("customerEmpty");
+
+    const toast = document.getElementById("customerToast");
+    const toastMessage = document.getElementById("customerToastMessage");
+
+    let toastTimeout;
+
+    function showCustomerToast(message) {
+        toastMessage.textContent = message;
+        toast.classList.add("show");
+
+        clearTimeout(toastTimeout);
+
+        toastTimeout = setTimeout(() => {
+            toast.classList.remove("show");
+        }, 2800);
+    }
+
+    function getRows() {
+        return Array.from(tableBody.querySelectorAll("tr"));
+    }
+
+    function updateCustomerStats() {
+        const rows = getRows();
+
+        const total = rows.length;
+        const active = rows.filter(row => row.dataset.status === "active").length;
+        const inactive = rows.filter(row => row.dataset.status === "inactive").length;
+
+        const currentMonth = new Date().getMonth();
+        const currentYear = new Date().getFullYear();
+
+        const newCustomers = rows.filter(row => {
+            const dateText = row.querySelector(".customer-date").textContent;
+            const date = new Date(dateText);
+
+            return date.getMonth() === currentMonth &&
+                   date.getFullYear() === currentYear;
+        }).length;
+
+        document.getElementById("totalCustomers").textContent = total;
+        document.getElementById("activeCustomers").textContent = active;
+        document.getElementById("inactiveCustomers").textContent = inactive;
+        document.getElementById("newCustomers").textContent = newCustomers;
+    }
+
+    function filterCustomers() {
+        const keyword = searchInput.value.toLowerCase().trim();
+        const selectedStatus = filterInput.value;
+
+        const rows = getRows();
+
+        let visibleCount = 0;
+
+        rows.forEach(row => {
+            const name = row.dataset.name.toLowerCase();
+            const email = row.dataset.email.toLowerCase();
+            const company = row.dataset.company.toLowerCase();
+
+            const matchesSearch =
+                name.includes(keyword) ||
+                email.includes(keyword) ||
+                company.includes(keyword);
+
+            const matchesStatus =
+                selectedStatus === "all" ||
+                row.dataset.status === selectedStatus;
+
+            const visible = matchesSearch && matchesStatus;
+
+            row.style.display = visible ? "" : "none";
+
+            if (visible) visibleCount++;
+        });
+
+        emptyState.classList.toggle("show", visibleCount === 0);
+
+        document.getElementById("customerResultCount").textContent =
+            `Showing ${visibleCount} of ${rows.length} customers`;
+    }
+
+    // Search and filter
+    searchInput.addEventListener("input", filterCustomers);
+    filterInput.addEventListener("change", filterCustomers);
+
+    // Modal
+    function openModal() {
+        modal.classList.add("open");
+    }
+
+    function closeModal() {
+        modal.classList.remove("open");
+    }
+
+    document.getElementById("addCustomer").addEventListener("click", openModal);
+
+    document.getElementById("closeCustomerModal").addEventListener("click", closeModal);
+
+    document.getElementById("cancelCustomer").addEventListener("click", closeModal);
+
+    modal.addEventListener("click", event => {
+        if (event.target === modal) {
+            closeModal();
+        }
+    });
+
+    // Customer status styling
+    function getStatusMarkup(status) {
+        const labels = {
+            active: "Active",
+            inactive: "Inactive",
+            pending: "Pending"
+        };
+
+        return `<span class="customer-status status-${status}">${labels[status]}</span>`;
+    }
+
+    // Create customer
+    form.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const name = document.getElementById("customerName").value.trim();
+        const email = document.getElementById("customerEmail").value.trim();
+        const company = document.getElementById("customerCompany").value.trim();
+        const status = document.getElementById("customerStatus").value;
+
+        if (!name || !email || !company) return;
+
+        const duplicate = getRows().some(row =>
+            row.dataset.email.toLowerCase() === email.toLowerCase()
+        );
+
+        if (duplicate) {
+            showCustomerToast("This email address already exists.");
+            return;
+        }
+
+        const initials = name
+            .split(/\s+/)
+            .map(part => part.charAt(0))
+            .join("")
+            .substring(0, 2)
+            .toUpperCase();
+
+        const today = new Date().toLocaleDateString("en-US", {
+            month: "short",
+            day: "2-digit",
+            year: "numeric"
+        });
+
+        const row = document.createElement("tr");
+
+        row.dataset.status = status;
+        row.dataset.name = name;
+        row.dataset.email = email;
+        row.dataset.company = company;
+        row.dataset.spent = "0";
+
+        row.innerHTML = `
+            <td>
+                <div class="customer-info">
+                    <div class="customer-avatar avatar-purple">${initials}</div>
+                    <div>
+                        <div class="customer-name"></div>
+                        <div class="customer-email"></div>
+                    </div>
+                </div>
+            </td>
+
+            <td>
+                <div class="customer-company"></div>
+                <small>New Customer</small>
+            </td>
+
+            <td>${getStatusMarkup(status)}</td>
+
+            <td class="customer-spending">$0</td>
+
+            <td class="customer-date">${today}</td>
+
+            <td>
+                <button class="customer-menu" aria-label="Customer actions">···</button>
+            </td>
+        `;
+
+        row.querySelector(".customer-name").textContent = name;
+        row.querySelector(".customer-email").textContent = email;
+        row.querySelector(".customer-company").textContent = company;
+
+        tableBody.prepend(row);
+
+        form.reset();
+        closeModal();
+
+        updateCustomerStats();
+        filterCustomers();
+
+        showCustomerToast("Customer added successfully.");
+    });
+
+    // Export CSV
+    document.getElementById("exportCustomers").addEventListener("click", () => {
+
+        const rows = getRows();
+
+        const data = [
+            ["Name", "Email", "Company", "Status", "Total Spent", "Joined Date"]
+        ];
+
+        rows.forEach(row => {
+            data.push([
+                row.dataset.name,
+                row.dataset.email,
+                row.dataset.company,
+                row.querySelector(".customer-status").textContent,
+                row.dataset.spent,
+                row.querySelector(".customer-date").textContent
+            ]);
+        });
+
+        const csv = data.map(row =>
+            row.map(value =>
+                `"${String(value).replace(/"/g, '""')}"`
+            ).join(",")
+        ).join("\n");
+
+        const blob = new Blob([csv], {
+            type: "text/csv;charset=utf-8;"
+        });
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "codexa-customers.csv";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(url);
+
+        showCustomerToast("Customer data exported successfully.");
+    });
+
+    // Customer action menu
+    tableBody.addEventListener("click", event => {
+
+        const button = event.target.closest(".customer-menu");
+
+        if (!button) return;
+
+        const row = button.closest("tr");
+        const name = row.dataset.name;
+
+        const shouldDelete = confirm(
+            `Do you want to remove ${name} from the customer directory?`
+        );
+
+        if (shouldDelete) {
+            row.remove();
+
+            updateCustomerStats();
+            filterCustomers();
+
+            showCustomerToast("Customer removed successfully.");
+        }
+    });
+
+    // Escape key
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            closeModal();
+        }
+    });
+
+    updateCustomerStats();
+    filterCustomers();
+
+});
+</script>
+
+</body>
+</html>

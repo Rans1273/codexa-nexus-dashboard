@@ -1,0 +1,832 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0d12">
+    <title>Projects | Codexa Nexus Dashboard</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/projects.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-mark">C</div>
+            <span>codexa<span class="brand-light">.</span></span>
+        </div>
+
+        <div class="workspace">
+            <div class="workspace-avatar">N</div>
+            <div class="workspace-info">
+                <strong>Nexus Workspace</strong>
+                <span>Personal Workspace</span>
+            </div>
+            <span class="workspace-arrow">⌄</span>
+        </div>
+
+        <div class="nav-section">
+            <span class="nav-label">WORKSPACE</span>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon">◫</span>
+                    <span>Overview</span>
+                </a>
+
+                <a href="analytics.html" class="nav-item">
+                    <span class="nav-icon">▥</span>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="projects.html" class="nav-item active">
+                    <span class="nav-icon">▦</span>
+                    <span>Projects</span>
+                    <span class="nav-count" id="sidebarProjectCount">8</span>
+                </a>
+
+                <a href="team.html" class="nav-item">
+                    <span class="nav-icon">♙</span>
+                    <span>Team</span>
+                </a>
+
+                <a href="customers.html" class="nav-item">
+                    <span class="nav-icon">♧</span>
+                    <span>Customers</span>
+                </a>
+
+                <a href="invoices.html" class="nav-item">
+                    <span class="nav-icon">▤</span>
+                    <span>Invoices</span>
+                </a>
+
+                <a href="messages.html" class="nav-item">
+                    <span class="nav-icon">✉</span>
+                    <span>Messages</span>
+                    <span class="notification-dot"></span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="nav-section">
+            <span class="nav-label">PREFERENCES</span>
+            <nav class="nav-menu">
+                <a href="settings.html" class="nav-item">
+                    <span class="nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+                <a href="help.html" class="nav-item">
+                    <span class="nav-icon">?</span>
+                    <span>Help Center</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="upgrade-card">
+                <div class="upgrade-icon">✦</div>
+                <strong>Upgrade your plan</strong>
+                <p>Unlock more features and take your workspace further.</p>
+                <button class="upgrade-button" id="upgradeButton">
+                    Explore Plans <span>→</span>
+                </button>
+            </div>
+
+            <div class="profile">
+                <div class="profile-avatar">JD</div>
+                <div class="profile-info">
+                    <strong>James Davidson</strong>
+                    <span>Administrator</span>
+                </div>
+                <button class="profile-menu" aria-label="Profile menu">···</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+                <div class="breadcrumb">
+                    Workspace <span>/</span> <strong>Projects</strong>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+                <label class="search-box">
+                    <span>⌕</span>
+                    <input type="search" id="searchInput" placeholder="Search anything...">
+                    <kbd>⌘ K</kbd>
+                </label>
+
+                <button class="icon-button" id="notificationButton" aria-label="Notifications">♧<i></i></button>
+                <button class="icon-button" id="helpButton" aria-label="Help">?</button>
+                <div class="topbar-avatar">JD</div>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="projects-content">
+
+                <!-- PAGE HEADING -->
+                <section class="projects-heading">
+                    <div>
+                        <div class="eyebrow">
+                            WORKSPACE / <span id="currentDate">PROJECT MANAGEMENT</span>
+                        </div>
+                        <h1>Projects</h1>
+                        <p>Manage your projects, track progress, and keep your team on schedule.</p>
+                    </div>
+
+                    <div class="project-actions">
+                        <button class="button button-secondary" id="projectExportButton">
+                            ↓ <span>Export</span>
+                        </button>
+
+                        <button class="button button-primary" id="newProjectButton">
+                            ＋ <span>New Project</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- STATISTICS -->
+                <section class="project-stats">
+
+                    <article class="project-stat">
+                        <div class="project-stat-top">
+                            <span class="project-stat-label">Total Projects</span>
+                            <span class="project-stat-icon stat-purple">▦</span>
+                        </div>
+                        <strong class="project-stat-value" id="totalProjects">8</strong>
+                        <div class="project-stat-footer">
+                            <span class="trend positive">+2</span>
+                            <span>Compared to last month</span>
+                        </div>
+                    </article>
+
+                    <article class="project-stat">
+                        <div class="project-stat-top">
+                            <span class="project-stat-label">In Progress</span>
+                            <span class="project-stat-icon stat-blue">◷</span>
+                        </div>
+                        <strong class="project-stat-value" id="activeProjects">4</strong>
+                        <div class="project-stat-footer">
+                            <span>Currently being worked on</span>
+                        </div>
+                    </article>
+
+                    <article class="project-stat">
+                        <div class="project-stat-top">
+                            <span class="project-stat-label">Completed</span>
+                            <span class="project-stat-icon stat-green">✓</span>
+                        </div>
+                        <strong class="project-stat-value" id="completedProjects">2</strong>
+                        <div class="project-stat-footer">
+                            <span class="trend positive">+1</span>
+                            <span>Completed this month</span>
+                        </div>
+                    </article>
+
+                    <article class="project-stat">
+                        <div class="project-stat-top">
+                            <span class="project-stat-label">Delayed Projects</span>
+                            <span class="project-stat-icon stat-orange">!</span>
+                        </div>
+                        <strong class="project-stat-value" id="delayedProjects">1</strong>
+                        <div class="project-stat-footer">
+                            <span>Requires your attention</span>
+                        </div>
+                    </article>
+
+                </section>
+
+                <!-- TOOLBAR -->
+                <section class="projects-toolbar">
+
+                    <div class="project-tabs">
+                        <button class="project-tab active" data-filter="all">All Projects</button>
+                        <button class="project-tab" data-filter="progress">In Progress</button>
+                        <button class="project-tab" data-filter="review">In Review</button>
+                        <button class="project-tab" data-filter="completed">Completed</button>
+                        <button class="project-tab" data-filter="delayed">Delayed</button>
+                    </div>
+
+                    <div class="project-tools">
+                        <label class="project-search">
+                            <span>⌕</span>
+                            <input type="search" id="projectSearch" placeholder="Search projects...">
+                        </label>
+
+                        <select class="project-sort" id="projectSort" aria-label="Sort projects">
+                            <option value="newest">Newest first</option>
+                            <option value="oldest">Oldest first</option>
+                            <option value="progress">Highest progress</option>
+                            <option value="name">Project name</option>
+                        </select>
+                    </div>
+
+                </section>
+
+                <!-- PROJECT CARDS -->
+                <section class="project-grid" id="projectGrid">
+
+                    <article class="project-card" data-status="progress" data-name="Nexus Website Redesign" data-date="2026-12-18" data-progress="75">
+                        <div class="project-card-top">
+                            <div class="project-brand brand-purple">N</div>
+                            <button class="project-menu" aria-label="Project options">···</button>
+                        </div>
+
+                        <h3 class="project-title">Nexus Website Redesign</h3>
+                        <p class="project-description">A complete redesign of the company website with a modern and responsive interface.</p>
+
+                        <div class="project-meta">
+                            <span class="project-category">UI/UX Design</span>
+                            <span class="project-status status-progress">In Progress</span>
+                        </div>
+
+                        <div class="project-progress">
+                            <div class="progress-heading">
+                                <span>Project Progress</span>
+                                <strong>75%</strong>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" style="width:75%"></div>
+                            </div>
+                        </div>
+
+                        <div class="project-card-footer">
+                            <div class="project-team">
+                                <span class="team-avatar team-one">JD</span>
+                                <span class="team-avatar team-two">AM</span>
+                                <span class="team-avatar team-three">KL</span>
+                                <span class="team-avatar team-more">+2</span>
+                            </div>
+                            <div class="project-deadline">
+                                <span>Due Date</span>
+                                <strong>Dec 18, 2026</strong>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-status="progress" data-name="Mobile Banking App" data-date="2026-12-22" data-progress="58">
+                        <div class="project-card-top">
+                            <div class="project-brand brand-blue">M</div>
+                            <button class="project-menu" aria-label="Project options">···</button>
+                        </div>
+
+                        <h3 class="project-title">Mobile Banking App</h3>
+                        <p class="project-description">Design and development of a secure mobile banking application for customers.</p>
+
+                        <div class="project-meta">
+                            <span class="project-category">Mobile Development</span>
+                            <span class="project-status status-progress">In Progress</span>
+                        </div>
+
+                        <div class="project-progress">
+                            <div class="progress-heading">
+                                <span>Project Progress</span>
+                                <strong>58%</strong>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill blue-fill" style="width:58%"></div>
+                            </div>
+                        </div>
+
+                        <div class="project-card-footer">
+                            <div class="project-team">
+                                <span class="team-avatar team-two">AM</span>
+                                <span class="team-avatar team-four">SR</span>
+                                <span class="team-avatar team-one">JD</span>
+                            </div>
+                            <div class="project-deadline">
+                                <span>Due Date</span>
+                                <strong>Dec 22, 2026</strong>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-status="review" data-name="Brand Identity System" data-date="2026-12-12" data-progress="90">
+                        <div class="project-card-top">
+                            <div class="project-brand brand-orange">B</div>
+                            <button class="project-menu" aria-label="Project options">···</button>
+                        </div>
+
+                        <h3 class="project-title">Brand Identity System</h3>
+                        <p class="project-description">Creating a consistent brand identity, visual guidelines, and marketing assets.</p>
+
+                        <div class="project-meta">
+                            <span class="project-category">Branding</span>
+                            <span class="project-status status-review">In Review</span>
+                        </div>
+
+                        <div class="project-progress">
+                            <div class="progress-heading">
+                                <span>Project Progress</span>
+                                <strong>90%</strong>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill orange-fill" style="width:90%"></div>
+                            </div>
+                        </div>
+
+                        <div class="project-card-footer">
+                            <div class="project-team">
+                                <span class="team-avatar team-three">KL</span>
+                                <span class="team-avatar team-one">JD</span>
+                                <span class="team-avatar team-four">SR</span>
+                            </div>
+                            <div class="project-deadline">
+                                <span>Due Date</span>
+                                <strong>Dec 12, 2026</strong>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-status="completed" data-name="CRM Dashboard" data-date="2026-11-28" data-progress="100">
+                        <div class="project-card-top">
+                            <div class="project-brand brand-green">C</div>
+                            <button class="project-menu" aria-label="Project options">···</button>
+                        </div>
+
+                        <h3 class="project-title">CRM Dashboard</h3>
+                        <p class="project-description">A centralized customer relationship management dashboard for internal teams.</p>
+
+                        <div class="project-meta">
+                            <span class="project-category">Web Application</span>
+                            <span class="project-status status-completed">Completed</span>
+                        </div>
+
+                        <div class="project-progress">
+                            <div class="progress-heading">
+                                <span>Project Progress</span>
+                                <strong>100%</strong>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill green-fill" style="width:100%"></div>
+                            </div>
+                        </div>
+
+                        <div class="project-card-footer">
+                            <div class="project-team">
+                                <span class="team-avatar team-one">JD</span>
+                                <span class="team-avatar team-two">AM</span>
+                                <span class="team-avatar team-four">SR</span>
+                            </div>
+                            <div class="project-deadline">
+                                <span>Completed</span>
+                                <strong>Nov 28, 2026</strong>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-status="delayed" data-name="E-Commerce Platform" data-date="2026-12-05" data-progress="42">
+                        <div class="project-card-top">
+                            <div class="project-brand brand-pink">E</div>
+                            <button class="project-menu" aria-label="Project options">···</button>
+                        </div>
+
+                        <h3 class="project-title">E-Commerce Platform</h3>
+                        <p class="project-description">An online shopping platform with product management and payment integration.</p>
+
+                        <div class="project-meta">
+                            <span class="project-category">E-Commerce</span>
+                            <span class="project-status status-delayed">Delayed</span>
+                        </div>
+
+                        <div class="project-progress">
+                            <div class="progress-heading">
+                                <span>Project Progress</span>
+                                <strong>42%</strong>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill orange-fill" style="width:42%"></div>
+                            </div>
+                        </div>
+
+                        <div class="project-card-footer">
+                            <div class="project-team">
+                                <span class="team-avatar team-two">AM</span>
+                                <span class="team-avatar team-three">KL</span>
+                                <span class="team-avatar team-more">+1</span>
+                            </div>
+                            <div class="project-deadline">
+                                <span>Due Date</span>
+                                <strong>Dec 05, 2026</strong>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-status="progress" data-name="Marketing Campaign" data-date="2026-12-27" data-progress="35">
+                        <div class="project-card-top">
+                            <div class="project-brand brand-cyan">M</div>
+                            <button class="project-menu" aria-label="Project options">···</button>
+                        </div>
+
+                        <h3 class="project-title">Marketing Campaign</h3>
+                        <p class="project-description">Planning and executing a digital marketing campaign across multiple channels.</p>
+
+                        <div class="project-meta">
+                            <span class="project-category">Marketing</span>
+                            <span class="project-status status-progress">In Progress</span>
+                        </div>
+
+                        <div class="project-progress">
+                            <div class="progress-heading">
+                                <span>Project Progress</span>
+                                <strong>35%</strong>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill blue-fill" style="width:35%"></div>
+                            </div>
+                        </div>
+
+                        <div class="project-card-footer">
+                            <div class="project-team">
+                                <span class="team-avatar team-four">SR</span>
+                                <span class="team-avatar team-one">JD</span>
+                            </div>
+                            <div class="project-deadline">
+                                <span>Due Date</span>
+                                <strong>Dec 27, 2026</strong>
+                            </div>
+                        </div>
+                    </article>
+
+                    <div class="project-empty" id="projectEmpty">
+                        <div class="project-empty-icon">⌕</div>
+                        <h3>No projects found</h3>
+                        <p>Try adjusting your search or selecting another filter.</p>
+                    </div>
+
+                </section>
+
+                <!-- FOOTER -->
+                <footer class="footer">
+                    <span>© 2026 Codexa. All rights reserved.</span>
+                    <div>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Support</a>
+                    </div>
+                </footer>
+
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- PROJECT MODAL -->
+<div class="project-modal-backdrop" id="projectModal">
+    <div class="project-modal">
+        <div class="project-modal-header">
+            <div>
+                <h2>Create New Project</h2>
+                <p>Add a new project to your workspace.</p>
+            </div>
+            <button class="project-modal-close" id="closeProjectModal" aria-label="Close modal">×</button>
+        </div>
+
+        <form class="project-form" id="projectForm">
+
+            <div class="project-form-group">
+                <label for="projectName">Project Name</label>
+                <input type="text" id="projectName" placeholder="Enter project name" required>
+            </div>
+
+            <div class="project-form-group">
+                <label for="projectDescription">Description</label>
+                <textarea id="projectDescription" placeholder="Describe your project"></textarea>
+            </div>
+
+            <div class="project-form-group">
+                <label for="projectCategory">Category</label>
+                <select id="projectCategory" required>
+                    <option value="">Select category</option>
+                    <option>UI/UX Design</option>
+                    <option>Web Development</option>
+                    <option>Mobile Development</option>
+                    <option>Branding</option>
+                    <option>Marketing</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="project-form-group">
+                <label for="projectDeadline">Deadline</label>
+                <input type="date" id="projectDeadline" required>
+            </div>
+
+            <div class="project-form-actions">
+                <button type="button" class="button button-secondary" id="cancelProject">
+                    Cancel
+                </button>
+                <button type="submit" class="button button-primary">
+                    Create Project
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+    <span class="toast-icon">✓</span>
+    <span id="toastMessage">Action completed.</span>
+</div>
+
+<script src="assets/js/app.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const projectGrid = document.getElementById("projectGrid");
+    const projectSearch = document.getElementById("projectSearch");
+    const projectTabs = document.querySelectorAll(".project-tab");
+    const projectSort = document.getElementById("projectSort");
+    const projectEmpty = document.getElementById("projectEmpty");
+
+    const projectModal = document.getElementById("projectModal");
+    const projectForm = document.getElementById("projectForm");
+
+    const toast = document.getElementById("toast");
+    const toastMessage = document.getElementById("toastMessage");
+
+    let activeFilter = "all";
+    let toastTimeout;
+
+    function showProjectToast(message) {
+        toastMessage.textContent = message;
+        toast.classList.add("show");
+
+        clearTimeout(toastTimeout);
+
+        toastTimeout = setTimeout(() => {
+            toast.classList.remove("show");
+        }, 3000);
+    }
+
+    function getProjectCards() {
+        return Array.from(projectGrid.querySelectorAll(".project-card"));
+    }
+
+    function updateProjectStats() {
+        const cards = getProjectCards();
+
+        const total = cards.length;
+        const active = cards.filter(card => card.dataset.status === "progress").length;
+        const completed = cards.filter(card => card.dataset.status === "completed").length;
+        const delayed = cards.filter(card => card.dataset.status === "delayed").length;
+
+        document.getElementById("totalProjects").textContent = total;
+        document.getElementById("activeProjects").textContent = active;
+        document.getElementById("completedProjects").textContent = completed;
+        document.getElementById("delayedProjects").textContent = delayed;
+        document.getElementById("sidebarProjectCount").textContent = total;
+    }
+
+    function filterProjects() {
+        const keyword = projectSearch.value.toLowerCase().trim();
+        const cards = getProjectCards();
+
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const name = card.dataset.name.toLowerCase();
+            const description = card.querySelector(".project-description").textContent.toLowerCase();
+            const category = card.querySelector(".project-category").textContent.toLowerCase();
+
+            const matchesSearch =
+                name.includes(keyword) ||
+                description.includes(keyword) ||
+                category.includes(keyword);
+
+            const matchesFilter =
+                activeFilter === "all" ||
+                card.dataset.status === activeFilter;
+
+            const visible = matchesSearch && matchesFilter;
+
+            card.style.display = visible ? "" : "none";
+
+            if (visible) visibleCount++;
+        });
+
+        projectEmpty.classList.toggle("show", visibleCount === 0);
+    }
+
+    // Filter tabs
+    projectTabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+            projectTabs.forEach(item => item.classList.remove("active"));
+
+            tab.classList.add("active");
+            activeFilter = tab.dataset.filter;
+
+            filterProjects();
+        });
+    });
+
+    // Project search
+    projectSearch.addEventListener("input", filterProjects);
+
+    // Project sorting
+    projectSort.addEventListener("change", () => {
+        const cards = getProjectCards();
+
+        cards.sort((a, b) => {
+            switch (projectSort.value) {
+                case "oldest":
+                    return new Date(a.dataset.date) - new Date(b.dataset.date);
+
+                case "progress":
+                    return Number(b.dataset.progress) - Number(a.dataset.progress);
+
+                case "name":
+                    return a.dataset.name.localeCompare(b.dataset.name);
+
+                default:
+                    return new Date(b.dataset.date) - new Date(a.dataset.date);
+            }
+        });
+
+        cards.forEach(card => projectGrid.insertBefore(card, projectEmpty));
+
+        filterProjects();
+    });
+
+    // Modal controls
+    function openProjectModal() {
+        projectModal.classList.add("open");
+    }
+
+    function closeProjectModal() {
+        projectModal.classList.remove("open");
+    }
+
+    document.getElementById("newProjectButton").addEventListener("click", openProjectModal);
+    document.getElementById("closeProjectModal").addEventListener("click", closeProjectModal);
+    document.getElementById("cancelProject").addEventListener("click", closeProjectModal);
+
+    projectModal.addEventListener("click", event => {
+        if (event.target === projectModal) {
+            closeProjectModal();
+        }
+    });
+
+    // Create project
+    projectForm.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const name = document.getElementById("projectName").value.trim();
+        const description = document.getElementById("projectDescription").value.trim();
+        const category = document.getElementById("projectCategory").value;
+        const deadline = document.getElementById("projectDeadline").value;
+
+        if (!name || !category || !deadline) return;
+
+        const formattedDate = new Date(deadline + "T00:00:00").toLocaleDateString("en-US", {
+            month: "short",
+            day: "2-digit",
+            year: "numeric"
+        });
+
+        const card = document.createElement("article");
+
+        card.className = "project-card";
+        card.dataset.status = "progress";
+        card.dataset.name = name;
+        card.dataset.date = deadline;
+        card.dataset.progress = "0";
+
+        const initial = name.charAt(0).toUpperCase();
+
+        card.innerHTML = `
+            <div class="project-card-top">
+                <div class="project-brand brand-purple">${initial}</div>
+                <button class="project-menu" aria-label="Project options">···</button>
+            </div>
+
+            <h3 class="project-title"></h3>
+            <p class="project-description"></p>
+
+            <div class="project-meta">
+                <span class="project-category"></span>
+                <span class="project-status status-progress">In Progress</span>
+            </div>
+
+            <div class="project-progress">
+                <div class="progress-heading">
+                    <span>Project Progress</span>
+                    <strong>0%</strong>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width:0%"></div>
+                </div>
+            </div>
+
+            <div class="project-card-footer">
+                <div class="project-team">
+                    <span class="team-avatar team-one">JD</span>
+                </div>
+                <div class="project-deadline">
+                    <span>Due Date</span>
+                    <strong>${formattedDate}</strong>
+                </div>
+            </div>
+        `;
+
+        card.querySelector(".project-title").textContent = name;
+        card.querySelector(".project-description").textContent =
+            description || "No project description provided.";
+
+        card.querySelector(".project-category").textContent = category;
+
+        projectGrid.insertBefore(card, projectEmpty);
+
+        projectForm.reset();
+        closeProjectModal();
+
+        updateProjectStats();
+        filterProjects();
+
+        showProjectToast("New project created successfully.");
+    });
+
+    // Export projects to CSV
+    document.getElementById("projectExportButton").addEventListener("click", () => {
+        const cards = getProjectCards();
+
+        const rows = [
+            ["Project Name", "Category", "Status", "Progress", "Deadline"]
+        ];
+
+        cards.forEach(card => {
+            rows.push([
+                card.dataset.name,
+                card.querySelector(".project-category").textContent,
+                card.querySelector(".project-status").textContent,
+                card.dataset.progress + "%",
+                card.querySelector(".project-deadline strong").textContent
+            ]);
+        });
+
+        const csv = rows.map(row =>
+            row.map(value => `"${String(value).replace(/"/g, '""')}"`).join(",")
+        ).join("\n");
+
+        const blob = new Blob([csv], {
+            type: "text/csv;charset=utf-8;"
+        });
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "codexa-projects.csv";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(url);
+
+        showProjectToast("Projects exported successfully.");
+    });
+
+    // Project menu
+    projectGrid.addEventListener("click", event => {
+        const menu = event.target.closest(".project-menu");
+
+        if (menu) {
+            showProjectToast("Project options will be available soon.");
+        }
+    });
+
+    // Global search shortcut
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            closeProjectModal();
+        }
+    });
+
+    updateProjectStats();
+    filterProjects();
+
+});
+</script>
+
+</body>
+</html>
